@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 /// Material 3 theme used by faria2 in light and dark mode.
-ThemeData buildFaria2Theme(Brightness brightness) {
+///
+/// [fontFamily] is the resolved system/custom font family; null uses the
+/// platform default.
+ThemeData buildFaria2Theme(Brightness brightness, {String? fontFamily}) {
   final isDark = brightness == Brightness.dark;
   final scheme = ColorScheme.fromSeed(
     seedColor: const Color(0xFF3D7DF6),
@@ -11,6 +14,16 @@ ThemeData buildFaria2Theme(Brightness brightness) {
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFamily == null
+        ? null
+        : const <String>[
+            'Noto Sans CJK SC',
+            'Noto Sans SC',
+            'Microsoft YaHei',
+            'PingFang SC',
+            'DejaVu Sans',
+          ],
   );
   return base.copyWith(
     scaffoldBackgroundColor: isDark

@@ -1,81 +1,22 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:window_manager/window_manager.dart';
 
+import '../viewmodels/window_view_model.dart';
+
 /// Lets the user resize the frameless window by dragging its edges/corners.
-class WindowResizeHandles extends StatefulWidget {
+class WindowResizeHandles extends StatelessWidget {
   const WindowResizeHandles({super.key});
 
-  @override
-  State<WindowResizeHandles> createState() => _WindowResizeHandlesState();
-}
-
-class _WindowResizeHandlesState extends State<WindowResizeHandles>
-    with WindowListener {
   static const double _edge = 5;
   static const double _corner = 14;
-  bool _maximized = false;
-
-  @override
-  void initState() {
-    super.initState();
-    windowManager.addListener(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_refreshMaximized());
-    });
-  }
-
-  @override
-  void dispose() {
-    windowManager.removeListener(this);
-    super.dispose();
-  }
-
-  @override
-  void onWindowMaximize() {
-    if (mounted) {
-      setState(() => _maximized = true);
-    }
-  }
-
-  @override
-  void onWindowUnmaximize() {
-    if (mounted) {
-      setState(() => _maximized = false);
-    }
-  }
-
-  @override
-  void onWindowRestore() {
-    unawaited(_refreshMaximized());
-  }
-
-  Future<void> _refreshMaximized() async {
-    try {
-      final maximized = await windowManager.isMaximized();
-      if (mounted && maximized != _maximized) {
-        setState(() => _maximized = maximized);
-      }
-    } on Object {
-      // Window manager not available (for example in widget tests).
-    }
-  }
-
-  Future<void> _startResizing(ResizeEdge edge) async {
-    if (_maximized) {
-      return;
-    }
-    try {
-      await windowManager.startResizing(edge);
-    } on Object {
-      // Ignore window manager failures.
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
-    if (_maximized) {
+    final window = context.watch<WindowViewModel>();
+    if (window.maximized) {
       return const SizedBox.shrink();
     }
     return Stack(
@@ -85,42 +26,62 @@ class _WindowResizeHandlesState extends State<WindowResizeHandles>
           right: 0,
           top: 0,
           height: _edge,
-          child: _handle(ResizeEdge.top, SystemMouseCursors.resizeUp),
+          child: _handle(window, ResizeEdge.top, SystemMouseCursors.resizeUp),
         ),
         Positioned(
           left: 0,
           right: 0,
           bottom: 0,
           height: _edge,
-          child: _handle(ResizeEdge.bottom, SystemMouseCursors.resizeDown),
+          child: _handle(
+            window,
+            ResizeEdge.bottom,
+            SystemMouseCursors.resizeDown,
+          ),
         ),
         Positioned(
           left: 0,
           top: 0,
           bottom: 0,
           width: _edge,
-          child: _handle(ResizeEdge.left, SystemMouseCursors.resizeLeft),
+          child: _handle(
+            window,
+            ResizeEdge.left,
+            SystemMouseCursors.resizeLeft,
+          ),
         ),
         Positioned(
           right: 0,
           top: 0,
           bottom: 0,
           width: _edge,
-          child: _handle(ResizeEdge.right, SystemMouseCursors.resizeRight),
+          child: _handle(
+            window,
+            ResizeEdge.right,
+            SystemMouseCursors.resizeRight,
+          ),
         ),
         Positioned(
           left: 0,
           top: 0,
           width: _corner,
           height: _corner,
-          child: _handle(ResizeEdge.topLeft, SystemMouseCursors.resizeUpLeft),
+          child: _handle(
+            window,
+            ResizeEdge.topLeft,
+            SystemMouseCursors.resizeUpLeft,
+          ),
         ),
         Positioned(
           right: 0,
           top: 0,
           width: _corner,
           height: _corner,
-          child: _handle(ResizeEdge.topRight, SystemMouseCursors.resizeUpRight),
+          child: _handle(
+            window,
+            ResizeEdge.topRight,
+            SystemMouseCursors.resizeUpRight,
+          ),
         ),
         Positioned(
           left: 0,
@@ -128,6 +89,7 @@ class _WindowResizeHandlesState extends State<WindowResizeHandles>
           width: _corner,
           height: _corner,
           child: _handle(
+            window,
             ResizeEdge.bottomLeft,
             SystemMouseCursors.resizeDownLeft,
           ),
@@ -138,6 +100,7 @@ class _WindowResizeHandlesState extends State<WindowResizeHandles>
           width: _corner,
           height: _corner,
           child: _handle(
+            window,
             ResizeEdge.bottomRight,
             SystemMouseCursors.resizeDownRight,
           ),
@@ -146,12 +109,12 @@ class _WindowResizeHandlesState extends State<WindowResizeHandles>
     );
   }
 
-  Widget _handle(ResizeEdge edge, MouseCursor cursor) {
+  Widget _handle(WindowViewModel window, ResizeEdge edge, MouseCursor cursor) {
     return MouseRegion(
       cursor: cursor,
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
-        onPanStart: (details) => unawaited(_startResizing(edge)),
+        onPanStart: (details) => unawaited(window.startResizing(edge)),
         child: const SizedBox.expand(),
       ),
     );

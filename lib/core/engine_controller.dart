@@ -12,6 +12,8 @@ import 'aria2_process.dart';
 import 'aria2_rpc.dart';
 import 'aria2_version.dart';
 import 'download_client.dart';
+import 'formatting.dart';
+import 'localization.dart';
 import 'network_proxy.dart';
 
 /// Lifecycle of the managed aria2 engine.
@@ -44,10 +46,10 @@ class EngineController extends ChangeNotifier {
   AppSettings settings;
 
   EnginePhase _phase = EnginePhase.idle;
-  String _status = '尚未启动';
+  String Function() _status = () => appL10n.engineNotStarted;
   double? _progress;
-  String? _error;
-  String? _errorDetail;
+  String Function()? _error;
+  String? Function()? _errorDetail;
   List<String> _skippedCandidates = const <String>[];
   Aria2Location? _location;
   String? _aria2Version;
@@ -59,10 +61,10 @@ class EngineController extends ChangeNotifier {
   bool _stopping = false;
 
   EnginePhase get phase => _phase;
-  String get status => _status;
+  String get status => _status();
   double? get progress => _progress;
-  String? get error => _error;
-  String? get errorDetail => _errorDetail;
+  String? get error => _error?.call();
+  String? get errorDetail => _errorDetail?.call();
 
   /// Candidates that were found but failed the `--version` probe.
   List<String> get skippedCandidates => _skippedCandidates;
@@ -102,12 +104,12 @@ class EngineController extends ChangeNotifier {
       );
       if (!proxy.isValid) {
         throw EngineException(
-          '网络代理地址无效：${settings.proxyUrl}',
-          detail: '请使用 host:port 或 http://host:port 格式；暂不支持 SOCKS 或需要认证的代理。',
+          appL10n.engineProxyInvalid(settings.proxyUrl),
+          detail: appL10n.engineProxyInvalidDetail,
         );
       }
 
-      _set(EnginePhase.preparing, '正在查找 aria2c…');
+      _set(EnginePhase.preparing, () => appL10n.enginePreparingSearch);
 
       Aria2Location? location;
       if (!forceReinstall) {
@@ -122,8 +124,11 @@ class EngineController extends ChangeNotifier {
             break;
           }
           probeFailures.add(
-            '${candidate.path}（${candidate.sourceLabel}）：'
-            '${_shortenProbeError(probe.detail)}',
+            appL10n.engineProbeEntry(
+              candidate.path,
+              candidate.sourceLabel,
+              _shortenProbeError(probe.detail),
+            ),
           );
         }
         _skippedCandidates = List<String>.unmodifiable(probeFailures);
@@ -134,17 +139,38 @@ class EngineController extends ChangeNotifier {
         _set(
           EnginePhase.downloading,
           probeFailures.isEmpty
-              ? '未找到 aria2c，正在为当前系统下载 aria2 ${asset.version}…'
-              : '已有的 aria2c 无法运行，正在为当前系统下载 aria2 ${asset.version}…',
+              ? () => appL10n.engineDownloadingMissing(asset.version)
+              : () => appL10n.engineDownloadingBroken(asset.version),
           progress: 0,
         );
         final installer = Aria2Installer(
           cacheDir: paths.cacheDir,
           asset: asset,
           downloadClient: DownloadClient(client: proxy.createClient()),
-          onProgress: (stage, progress) {
+          onProgress: (stage, progress, received, total) {
             _progress = progress;
-            _status = stage;
+            _status = () {
+              return switch (stage) {
+                Aria2InstallStage.downloading =>
+                  total > 0
+                      ? appL10n.engineDownloadingProgress(
+                          asset.version,
+                          formatBytes(received),
+                          formatBytes(total),
+                        )
+                      : received > 0
+                      ? appL10n.engineDownloadingReceived(
+                          asset.version,
+                          formatBytes(received),
+                        )
+                      : appL10n.engineDownloading(asset.version),
+                Aria2InstallStage.extracting => appL10n.engineExtracting,
+                Aria2InstallStage.verifying => appL10n.engineVerifying,
+                Aria2InstallStage.ready => appL10n.engineInstalled(
+                  asset.version,
+                ),
+              };
+            };
             _notify();
           },
         );
@@ -158,7 +184,7 @@ class EngineController extends ChangeNotifier {
       _location = location;
       _aria2Version = location.version;
 
-      _set(EnginePhase.starting, '正在启动 aria2c…');
+      _set(EnginePhase.starting, () => appL10n.engineStarting);
       final port = settings.rpcPort > 0
           ? settings.rpcPort
           : await _findPreferredPort();
@@ -184,7 +210,7 @@ class EngineController extends ChangeNotifier {
         await process.stop();
         rpc.close();
         throw EngineException(
-          'aria2c 启动超时，无法连接本地 RPC 端口 $port。',
+          appL10n.engineStartTimeout(port),
           detail: logTail.isEmpty ? null : logTail,
         );
       }
@@ -193,19 +219,24 @@ class EngineController extends ChangeNotifier {
       _rpc = rpc;
       _rpcPort = port;
       _progress = null;
-      _set(EnginePhase.ready, 'aria2c ${location.version ?? '未知'} 已就绪');
+      _set(
+        EnginePhase.ready,
+        () => appL10n.engineReady(location!.version ?? appL10n.unknown),
+      );
     } on Object catch (error) {
       await _stopProcess();
       _phase = EnginePhase.failed;
-      _status = 'aria2c 启动失败';
-      _error = _describeError(error);
-      final details = <String>[
-        if (probeFailures.isNotEmpty)
-          '以下 aria2c 已找到但无法运行：\n${probeFailures.join('\n')}',
-        if (error is EngineException && error.detail != null) error.detail!,
-        if (error is! EngineException) error.toString(),
-      ];
-      _errorDetail = details.isEmpty ? null : details.join('\n\n');
+      _status = () => appL10n.engineStartFailed;
+      _error = () => _describeError(error);
+      _errorDetail = () {
+        final details = <String>[
+          if (probeFailures.isNotEmpty)
+            appL10n.engineProbeFailures(probeFailures.join('\n')),
+          if (error is EngineException && error.detail != null) error.detail!,
+          if (error is! EngineException) error.toString(),
+        ];
+        return details.isEmpty ? null : details.join('\n\n');
+      };
       _notify();
     } finally {
       _busy = false;
@@ -267,7 +298,7 @@ class EngineController extends ChangeNotifier {
   Future<void> shutdown() async {
     await _stopProcess();
     _phase = EnginePhase.idle;
-    _status = '已停止';
+    _status = () => appL10n.engineStopped;
     _notify();
   }
 
@@ -305,9 +336,9 @@ class EngineController extends ChangeNotifier {
     _rpc = null;
     rpc?.close();
     _phase = EnginePhase.failed;
-    _status = 'aria2c 已退出';
-    _error = 'aria2c 进程意外退出（退出码 $exitCode）。';
-    _errorDetail = lastError;
+    _status = () => appL10n.engineExited;
+    _error = () => appL10n.engineExitedUnexpectedly(exitCode);
+    _errorDetail = lastError == null ? null : () => lastError;
     _notify();
   }
 
@@ -359,7 +390,7 @@ class EngineController extends ChangeNotifier {
   String _shortenProbeError(String detail) {
     final trimmed = detail.trim();
     if (trimmed.isEmpty) {
-      return '无法运行';
+      return appL10n.engineCannotRun;
     }
     final lines = trimmed.split(RegExp(r'\r?\n')).take(4).join('\n');
     return lines.length > 500 ? '${lines.substring(0, 500)}…' : lines;
@@ -378,10 +409,10 @@ class EngineController extends ChangeNotifier {
     if (error is Aria2ProcessException) {
       return error.message;
     }
-    return '启动 aria2c 时发生错误：$error';
+    return appL10n.engineGenericError('$error');
   }
 
-  void _set(EnginePhase phase, String status, {double? progress}) {
+  void _set(EnginePhase phase, String Function() status, {double? progress}) {
     _phase = phase;
     _status = status;
     _progress = progress;

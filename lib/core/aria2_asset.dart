@@ -1,5 +1,7 @@
 import 'dart:ffi' show Abi;
 
+import 'localization.dart';
+
 /// Operating systems faria2 can provision aria2 for.
 enum Aria2TargetOs { windows, linux }
 
@@ -114,14 +116,12 @@ class Aria2Assets {
   static Aria2Asset resolveHost({String version = defaultVersion}) {
     final target = targetForAbi(Abi.current());
     if (target == null) {
-      throw UnsupportedError(
-        '当前系统/架构不在支持范围内（仅支持 Windows x64/x86 与 Linux x64/arm64/arm/x86）。',
-      );
+      throw UnsupportedError(appL10n.unsupportedSystemArch);
     }
     final asset = assetFor(os: target.os, arch: target.arch, version: version);
     if (asset == null) {
       throw UnsupportedError(
-        '没有适用于 ${target.os.name}/${target.arch.name} 的 aria2 预编译包。',
+        appL10n.noAria2Asset(target.os.name, target.arch.name),
       );
     }
     return asset;

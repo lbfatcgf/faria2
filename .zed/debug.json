@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Flutter: Linux (debug)",
+    "adapter": "Dart",
+    "type": "flutter",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/lib/main.dart",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "flutterMode": "debug",
+    "toolArgs": ["-d", "linux"],
+    "stopOnEntry": false
+  },
+  {
+    "label": "Flutter: Windows (debug)",
+    "adapter": "Dart",
+    "type": "flutter",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/lib/main.dart",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "flutterMode": "debug",
+    "toolArgs": ["-d", "windows"],
+    "stopOnEntry": false
+  }
+]

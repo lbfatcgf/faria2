@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/download_manager.dart';
 import '../../core/engine_controller.dart';
+import '../viewmodels/window_view_model.dart';
 import 'title_bar.dart';
 import 'window_resize_handles.dart';
 
@@ -22,23 +24,25 @@ class WindowShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.scaffoldBackgroundColor,
-      child: Stack(
-        children: <Widget>[
-          Column(
-            children: <Widget>[
-              AppTitleBar(
-                downloads: downloads,
-                engine: engine,
-                trayAvailable: trayAvailable,
-              ),
-              Expanded(child: child),
-            ],
-          ),
-          const Positioned.fill(child: WindowResizeHandles()),
-        ],
+    return ChangeNotifierProvider<WindowViewModel>(
+      create: (_) => WindowViewModel(),
+      child: Material(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Stack(
+          children: <Widget>[
+            Column(
+              children: <Widget>[
+                AppTitleBar(
+                  downloads: downloads,
+                  engine: engine,
+                  trayAvailable: trayAvailable,
+                ),
+                Expanded(child: child),
+              ],
+            ),
+            const Positioned.fill(child: WindowResizeHandles()),
+          ],
+        ),
       ),
     );
   }

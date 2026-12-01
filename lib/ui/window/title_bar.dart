@@ -1,15 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/download_manager.dart';
 import '../../core/engine_controller.dart';
 import '../../core/formatting.dart';
+import '../../l10n/app_localizations.dart';
+import '../viewmodels/window_view_model.dart';
 
 /// Custom frameless title bar with drag, double-click maximize and window
 /// controls. It replaces the native decoration on Windows and Linux.
-class AppTitleBar extends StatefulWidget {
+class AppTitleBar extends StatelessWidget {
   const AppTitleBar({
     super.key,
     this.downloads,
@@ -22,89 +24,12 @@ class AppTitleBar extends StatefulWidget {
   final bool trayAvailable;
 
   @override
-  State<AppTitleBar> createState() => _AppTitleBarState();
-}
-
-class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
-  bool _maximized = false;
-
-  @override
-  void initState() {
-    super.initState();
-    windowManager.addListener(this);
-    unawaited(_refreshMaximized());
-  }
-
-  @override
-  void dispose() {
-    windowManager.removeListener(this);
-    super.dispose();
-  }
-
-  @override
-  void onWindowMaximize() {
-    if (mounted) {
-      setState(() => _maximized = true);
-    }
-  }
-
-  @override
-  void onWindowUnmaximize() {
-    if (mounted) {
-      setState(() => _maximized = false);
-    }
-  }
-
-  @override
-  void onWindowRestore() {
-    unawaited(_refreshMaximized());
-  }
-
-  Future<void> _refreshMaximized() async {
-    try {
-      final maximized = await windowManager.isMaximized();
-      if (mounted) {
-        setState(() => _maximized = maximized);
-      }
-    } on Object {
-      // Not available (for example in widget tests).
-    }
-  }
-
-  Future<void> _toggleMaximize() async {
-    try {
-      if (await windowManager.isMaximized()) {
-        await windowManager.unmaximize();
-      } else {
-        await windowManager.maximize();
-      }
-      await _refreshMaximized();
-    } on Object {
-      // Ignore window manager failures.
-    }
-  }
-
-  Future<void> _startDragging() async {
-    try {
-      await windowManager.startDragging();
-    } on Object {
-      // Ignore window manager failures.
-    }
-  }
-
-  Future<void> _run(Future<void> Function() action) async {
-    try {
-      await action();
-    } on Object {
-      // Ignore window manager failures.
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final window = context.watch<WindowViewModel>();
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final closeTooltip = widget.trayAvailable ? '关闭（最小化到托盘）' : '关闭';
+    final closeTooltip = trayAvailable ? l10n.closeToTray : l10n.close;
     return SizedBox(
       height: 44,
       child: Material(
@@ -118,8 +43,8 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
               Expanded(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onPanStart: (details) => unawaited(_startDragging()),
-                  onDoubleTap: () => unawaited(_toggleMaximize()),
+                  onPanStart: (_) => unawaited(window.startDragging()),
+                  onDoubleTap: () => unawaited(window.toggleMaximize()),
                   child: Row(
                     children: <Widget>[
                       const SizedBox(width: 12),
@@ -140,12 +65,9 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      _EngineStateBadge(engine: widget.engine),
+                      _EngineStateBadge(engine: engine),
                       const Spacer(),
-                      _TransferSummary(
-                        downloads: widget.downloads,
-                        engine: widget.engine,
-                      ),
+                      _TransferSummary(downloads: downloads, engine: engine),
                       const SizedBox(width: 8),
                     ],
                   ),
@@ -153,20 +75,20 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
               ),
               _WindowButton(
                 icon: Icons.remove,
-                tooltip: '最小化',
-                onPressed: () => unawaited(_run(windowManager.minimize)),
+                tooltip: l10n.minimize,
+                onPressed: () => unawaited(window.minimize()),
               ),
               _WindowButton(
-                icon: _maximized ? Icons.filter_none : Icons.crop_square,
-                tooltip: _maximized ? '还原' : '最大化',
-                onPressed: () => unawaited(_toggleMaximize()),
+                icon: window.maximized ? Icons.filter_none : Icons.crop_square,
+                tooltip: window.maximized ? l10n.restore : l10n.maximize,
+                onPressed: () => unawaited(window.toggleMaximize()),
               ),
               _WindowButton(
                 icon: Icons.close,
                 tooltip: closeTooltip,
                 hoverColor: scheme.error,
                 hoverIconColor: scheme.onError,
-                onPressed: () => unawaited(_run(windowManager.close)),
+                onPressed: () => unawaited(window.close()),
               ),
             ],
           ),
@@ -187,8 +109,8 @@ class _EngineStateBadge extends StatelessWidget {
     if (engine == null) {
       return const SizedBox.shrink();
     }
-    return AnimatedBuilder(
-      animation: engine,
+    return ListenableBuilder(
+      listenable: engine,
       builder: (context, _) {
         final scheme = Theme.of(context).colorScheme;
         final ready = engine.isReady;
@@ -227,21 +149,25 @@ class _TransferSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final downloads = this.downloads;
     if (downloads == null) {
       return const SizedBox.shrink();
     }
     final scheme = Theme.of(context).colorScheme;
-    return AnimatedBuilder(
-      animation: Listenable.merge(<Listenable>[?engine, downloads]),
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[?engine, downloads]),
       builder: (context, _) {
         if (engine?.isReady != true) {
           return const SizedBox.shrink();
         }
         final stat = downloads.globalStat;
         final label = stat.numActive > 0
-            ? '↓ ${formatSpeed(stat.downloadSpeed)} · ${stat.numActive} 活跃'
-            : '空闲';
+            ? l10n.transferSummary(
+                formatSpeed(stat.downloadSpeed),
+                stat.numActive,
+              )
+            : l10n.idle;
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -266,7 +192,7 @@ class _TransferSummary extends StatelessWidget {
   }
 }
 
-class _WindowButton extends StatefulWidget {
+class _WindowButton extends StatelessWidget {
   const _WindowButton({
     required this.icon,
     required this.tooltip,
@@ -282,40 +208,43 @@ class _WindowButton extends StatefulWidget {
   final Color? hoverIconColor;
 
   @override
-  State<_WindowButton> createState() => _WindowButtonState();
-}
-
-class _WindowButtonState extends State<_WindowButton> {
-  bool _hovering = false;
-
-  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final background = _hovering
-        ? (widget.hoverColor ?? scheme.surfaceContainerHighest)
-        : Colors.transparent;
-    final foreground = _hovering && widget.hoverIconColor != null
-        ? widget.hoverIconColor!
-        : scheme.onSurfaceVariant;
     // The title bar lives outside the Navigator/Overlay, so it must not use
-    // Tooltip (which requires an Overlay ancestor).
+    // Tooltip (which requires an Overlay ancestor). Semantics exposes the
+    // label to assistive technologies instead.
     return Semantics(
       button: true,
-      label: widget.tooltip,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovering = true),
-        onExit: (_) => setState(() => _hovering = false),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onPressed,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 120),
-            width: 46,
-            height: 44,
-            color: background,
-            child: Icon(widget.icon, size: 16, color: foreground),
+      label: tooltip,
+      child: IconButton(
+        onPressed: onPressed,
+        icon: Icon(icon, size: 16),
+        padding: EdgeInsets.zero,
+        visualDensity: VisualDensity.standard,
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll<Size>(Size(46, 44)),
+          maximumSize: const WidgetStatePropertyAll<Size>(Size(46, 44)),
+          padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+            EdgeInsets.zero,
           ),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: const WidgetStatePropertyAll<OutlinedBorder>(
+            RoundedRectangleBorder(),
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+            if (states.contains(WidgetState.hovered) &&
+                hoverIconColor != null) {
+              return hoverIconColor!;
+            }
+            return scheme.onSurfaceVariant;
+          }),
+          backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+            if (states.contains(WidgetState.hovered)) {
+              return hoverColor ?? scheme.surfaceContainerHighest;
+            }
+            return Colors.transparent;
+          }),
+          overlayColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
         ),
       ),
     );

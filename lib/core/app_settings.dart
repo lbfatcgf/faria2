@@ -19,6 +19,36 @@ enum AppThemeMode {
   }
 }
 
+/// UI language preference of the application.
+enum AppLanguage {
+  system,
+  chinese,
+  english;
+
+  static AppLanguage parse(Object? value) {
+    return switch (value) {
+      'chinese' => AppLanguage.chinese,
+      'english' => AppLanguage.english,
+      _ => AppLanguage.system,
+    };
+  }
+}
+
+/// Where the application font comes from.
+enum AppFontSource {
+  defaultFont,
+  system,
+  file;
+
+  static AppFontSource parse(Object? value) {
+    return switch (value) {
+      'system' => AppFontSource.system,
+      'file' => AppFontSource.file,
+      _ => AppFontSource.defaultFont,
+    };
+  }
+}
+
 /// Persisted application settings.
 class AppSettings {
   const AppSettings({
@@ -31,6 +61,10 @@ class AppSettings {
     this.aria2Path = '',
     this.rpcSecret = '',
     this.themeMode = AppThemeMode.system,
+    this.language = AppLanguage.system,
+    this.fontSource = AppFontSource.defaultFont,
+    this.fontFamily = '',
+    this.fontPath = '',
     this.minimizeToTray = true,
     this.startMinimized = true,
     this.useProxy = false,
@@ -56,6 +90,19 @@ class AppSettings {
   final String aria2Path;
   final String rpcSecret;
   final AppThemeMode themeMode;
+
+  /// Language used by the UI. [AppLanguage.system] follows the OS locale.
+  final AppLanguage language;
+
+  /// Selected font origin.
+  final AppFontSource fontSource;
+
+  /// System font family name (a font file basename) when [fontSource] is
+  /// [AppFontSource.system].
+  final String fontFamily;
+
+  /// Third-party .ttf/.otf path when [fontSource] is [AppFontSource.file].
+  final String fontPath;
 
   /// When true, closing the window hides it to the system tray and keeps
   /// downloads running in the background.
@@ -96,6 +143,10 @@ class AppSettings {
     String? aria2Path,
     String? rpcSecret,
     AppThemeMode? themeMode,
+    AppLanguage? language,
+    AppFontSource? fontSource,
+    String? fontFamily,
+    String? fontPath,
     bool? minimizeToTray,
     bool? startMinimized,
     bool? useProxy,
@@ -115,6 +166,10 @@ class AppSettings {
       aria2Path: aria2Path ?? this.aria2Path,
       rpcSecret: rpcSecret ?? this.rpcSecret,
       themeMode: themeMode ?? this.themeMode,
+      language: language ?? this.language,
+      fontSource: fontSource ?? this.fontSource,
+      fontFamily: fontFamily ?? this.fontFamily,
+      fontPath: fontPath ?? this.fontPath,
       minimizeToTray: minimizeToTray ?? this.minimizeToTray,
       startMinimized: startMinimized ?? this.startMinimized,
       useProxy: useProxy ?? this.useProxy,
@@ -135,6 +190,10 @@ class AppSettings {
       'aria2Path': aria2Path,
       'rpcSecret': rpcSecret,
       'themeMode': themeMode.name,
+      'language': language.name,
+      'fontSource': fontSource.name,
+      'fontFamily': fontFamily,
+      'fontPath': fontPath,
       'minimizeToTray': minimizeToTray,
       'startMinimized': startMinimized,
       'useProxy': useProxy,
@@ -167,6 +226,10 @@ class AppSettings {
       aria2Path: _asString(json['aria2Path']),
       rpcSecret: _asString(json['rpcSecret']),
       themeMode: AppThemeMode.parse(json['themeMode']),
+      language: AppLanguage.parse(json['language']),
+      fontSource: AppFontSource.parse(json['fontSource']),
+      fontFamily: _asString(json['fontFamily']),
+      fontPath: _asString(json['fontPath']),
       minimizeToTray: json['minimizeToTray'] is bool
           ? json['minimizeToTray'] as bool
           : true,
@@ -224,7 +287,8 @@ class AppSettings {
     return buffer.toString();
   }
 
-  /// Whether [other] requires an aria2 restart (everything except the theme).
+  /// Whether [other] requires an aria2 restart (everything except UI
+  /// preferences such as the theme, language and font).
   bool engineEquals(AppSettings other) {
     return downloadDir == other.downloadDir &&
         rpcPort == other.rpcPort &&

@@ -36,6 +36,8 @@ void main() {
     expect(task.statusLabel, '下载中');
     expect(task.firstUri, 'https://example.com/ubuntu.iso');
     expect(task.files.single.uri, 'https://example.com/ubuntu.iso');
+    expect(task.redownloadUri, 'https://example.com/ubuntu.iso');
+    expect(task.canRedownload, isFalse);
   });
 
   test('parses a torrent with bittorrent info', () {
@@ -48,6 +50,7 @@ void main() {
       'uploadSpeed': '0',
       'connections': '0',
       'dir': '/downloads',
+      'infoHash': '0123456789abcdef0123456789abcdef01234567',
       'bittorrent': <String, dynamic>{
         'info': <String, dynamic>{'name': 'Example torrent'},
       },
@@ -74,6 +77,24 @@ void main() {
     expect(task.progress, 1.0);
     expect(task.isComplete, isTrue);
     expect(task.statusLabel, '已完成');
+    expect(task.canRedownload, isTrue);
+    expect(
+      task.redownloadUri,
+      'magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567'
+      '&dn=Example%20torrent',
+    );
+  });
+
+  test('tasks without a source URI cannot be redownloaded', () {
+    final task = DownloadTask.fromJson(<String, dynamic>{
+      'gid': 'done',
+      'status': 'complete',
+      'totalLength': '0',
+      'completedLength': '0',
+      'files': <dynamic>[],
+    });
+    expect(task.redownloadUri, isNull);
+    expect(task.canRedownload, isFalse);
   });
 
   test('detects a magnet link that is fetching metadata', () {

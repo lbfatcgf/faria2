@@ -1,0 +1,862 @@
+{
+  "@@locale": "en",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "settings": "Settings",
+  "close": "Close",
+  "minimize": "Minimize",
+  "maximize": "Maximize",
+  "restore": "Restore",
+  "unknown": "Unknown",
+  "unknownError": "Unknown error",
+  "idle": "Idle",
+  "running": "Running",
+  "notFound": "Not found",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "appInitializing": "Initializing download engine…",
+  "appStartupFailed": "faria2 could not start",
+  "appUnsupportedPlatform": "faria2 currently supports Windows and Linux only.",
+  "trayUnavailableLog": "System tray is unavailable; closing the window will quit faria2.",
+  "downloadList": "Downloads",
+  "openDownloadFolder": "Open download folder",
+  "pauseAll": "Pause all",
+  "resumeAll": "Resume all",
+  "clearCompleted": "Clear completed",
+  "newDownload": "New download",
+  "noDownloadsTitle": "No downloads yet",
+  "noDownloadsHint": "Click \"New download\" to add HTTP/HTTPS/FTP, magnet links, or torrent files.",
+  "removeAndDeleteFilesTitle": "Remove and delete files?",
+  "engineNotReady": "The aria2 engine is not ready yet. Please try again shortly.",
+  "unrecognizedInput": "Unrecognized link or file: {input}",
+  "@unrecognizedInput": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksAdded": "{count, plural, =1{Added 1 task} other{Added {count} tasks}}",
+  "@tasksAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFailed": "Failed to add: {error}",
+  "@addFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "copiedDownloadLink": "Download link copied",
+  "taskRemoved": "Task removed",
+  "taskRemovedWithFiles": "{count, plural, =1{Removed the task and deleted 1 file} other{Removed the task and deleted {count} files}}",
+  "@taskRemovedWithFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "operationFailed": "Operation failed: {error}",
+  "@operationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedAll": "All tasks paused",
+  "resumedAll": "All tasks resumed",
+  "clearedCompleted": "Completed records cleared",
+  "deleteAllFilesConfirm": "This will delete all {count} files of \"{name}\". This cannot be undone.",
+  "@deleteAllFilesConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFileConfirm": "This will delete the downloaded file for \"{name}\". This cannot be undone.",
+  "@deleteFileConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskStateMetadata": "Fetching metadata",
+  "taskStateDownloading": "Downloading",
+  "taskStateWaiting": "Waiting",
+  "taskStatePaused": "Paused",
+  "taskStateComplete": "Completed",
+  "taskStateError": "Error",
+  "taskStateRemoved": "Removed",
+  "taskStateUnknown": "Unknown state",
+  "moreActions": "More actions",
+  "parsingMagnet": "Resolving magnet link and fetching file list…",
+  "downloadFailedWithCode": "Download failed (error code {code})",
+  "@downloadFailedWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "completedWithSize": "Completed · {size}",
+  "@completedWithSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "Remaining {time}",
+  "@remainingTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "connections": "{count, plural, =1{1 connection} other{{count} connections}}",
+  "@connections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resume": "Resume",
+  "pause": "Pause",
+  "openContainingFolder": "Open containing folder",
+  "openFile": "Open file",
+  "copyDownloadLink": "Copy download link",
+  "removeTask": "Remove task",
+  "removeTaskWithFiles": "Remove and delete files",
+  "unnamedFile": "Unnamed file",
+  "activeWaiting": "Active {active} · Waiting {waiting}",
+  "@activeWaiting": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "closeToTray": "Close (minimize to tray)",
+  "transferSummary": "↓ {speed} · {count, plural, =1{1 active} other{{count} active}}",
+  "@transferSummary": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engineBootstrapFailedTitle": "Download engine failed to start",
+  "enginePreparingTitle": "Preparing download engine",
+  "engineFirstStartHint": "The aria2 engine will be downloaded to the faria2 cache on first start. Keep your network connection available.",
+  "engineProgressPercent": "{percent}% completed",
+  "@engineProgressPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "engineInstallHint": "faria2 installs aria2 in its cache directory. If the network is unavailable, you can point to an existing aria2c in Settings.",
+  "retryStart": "Retry start",
+  "reinstallAria2": "Reinstall aria2",
+  "openCacheDirectory": "Open cache directory",
+  "viewLog": "View log",
+  "cacheDirectory": "Cache directory: {path}",
+  "@cacheDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadSection": "Downloads",
+  "defaultDownloadDir": "Default download directory",
+  "chooseFolder": "Choose folder",
+  "interfaceTheme": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageLabel": "Language",
+  "languageSystem": "System",
+  "languageChinese": "中文",
+  "languageEnglish": "English",
+  "windowTraySection": "Window & tray",
+  "startMinimizedTitle": "Start minimized to tray",
+  "startMinimizedSubtitle": "The main window is hidden at startup and can be shown from the tray menu; it is shown automatically when the tray is unavailable.",
+  "minimizeToTrayTitle": "Minimize to tray when closing the window",
+  "minimizeToTraySubtitle": "Downloads continue in the background; use the tray menu to reopen the window, pause tasks, or quit.",
+  "trayHint": "The tray icon depends on desktop support (GNOME needs the AppIndicator extension). When the tray is unavailable, closing the window quits the app.",
+  "aria2EngineSection": "aria2 engine",
+  "aria2cPathOptional": "aria2c path (optional)",
+  "aria2cPathHint": "Leave empty to let faria2 locate or install aria2",
+  "chooseAria2c": "Choose aria2c",
+  "restartEngine": "Restart engine",
+  "connectionSpeedSection": "Connections & speed",
+  "maxConcurrentDownloadsLabel": "Max concurrent downloads",
+  "maxConcurrentDownloadsDescription": "Number of downloads running at the same time",
+  "maxConnectionsPerServerLabel": "Connections per server",
+  "maxConnectionsPerServerDescription": "Maximum connections allowed per server",
+  "splitLabel": "Split count",
+  "splitDescription": "Number of segments per file",
+  "speedLimitOptional": "Global speed limit (optional)",
+  "speedLimitHint": "e.g. 1M, 500K; leave empty for unlimited",
+  "rpcPortLabel": "aria2 RPC port",
+  "rpcPortHint": "Leave empty or 0 to prefer 16800, falling back to a free port when occupied",
+  "rpcSecretOptional": "RPC key (optional)",
+  "rpcSecretHint": "Leave empty to disable the key",
+  "rpcSecretHelper": "aria2 RPC only listens on 127.0.0.1; any local program can call it when the key is empty.",
+  "copyKey": "Copy key",
+  "regenerate": "Regenerate",
+  "networkProxySection": "Network proxy",
+  "useProxyTitle": "Use network proxy",
+  "useProxySubtitle": "Both aria2c and faria2 requests go through this proxy",
+  "proxyAddressLabel": "Proxy address",
+  "proxyAddressHint": "127.0.0.1:7890",
+  "proxyAddressHelper": "Supports host:port or http://host:port; SOCKS and authenticated proxies are not supported.",
+  "defaultSubscriptionLinks": "Default subscription URLs",
+  "extraSubscriptionLinks": "Additional subscription URLs",
+  "noExtraLinks": "No additional URLs",
+  "deleteLink": "Delete URL",
+  "addSubscriptionLink": "Add subscription URL",
+  "addSubscriptionLinkHint": "https://example.com/trackers.txt",
+  "addLink": "Add URL",
+  "manualTracker": "Manual trackers",
+  "manualTrackerHint": "udp://tracker.example.com:6969/announce\nOne per line",
+  "manualTrackerHelp": "Manual trackers are merged and de-duplicated with subscription results; they never replace or affect subscription results.",
+  "aboutSection": "About",
+  "aboutDescription": "faria2 is a cross-platform downloader based on aria2. It looks for aria2c on startup; if none is found, it downloads aria2 for the current OS, installs it in the faria2 cache, and starts aria2c in local RPC mode.",
+  "cacheConfigDirs": "Cache: {cache}\nConfig: {support}",
+  "@cacheConfigDirs": {
+    "placeholders": {
+      "cache": {
+        "type": "String"
+      },
+      "support": {
+        "type": "String"
+      }
+    }
+  },
+  "licenseDescription": "faria2 is released under the MIT License.\naria2 is GPLv2 software, downloaded by faria2 from official release channels at runtime and not distributed with the app.",
+  "openSourceLicenses": "Open-source licenses",
+  "reinstallConfirmTitle": "Reinstall aria2?",
+  "reinstallConfirmBody": "The aria2 engine in the default cache directory will be deleted and downloaded again on the next start. A manually specified aria2c path will also be cleared.",
+  "reinstall": "Reinstall",
+  "executable": "Executable",
+  "source": "Source",
+  "rpcPortInfo": "RPC port",
+  "rpcAuth": "RPC authentication",
+  "rpcAuthDisabled": "Disabled (no key)",
+  "rpcAuthEnabled": "Enabled",
+  "copyConnectionInfo": "Copy connection info",
+  "rpcNoKeyHint": "External programs can connect directly; RPC listens on 127.0.0.1 only.",
+  "rpcKeyHint": "External programs must pass token:<RPC key> as the first JSON-RPC parameter.",
+  "engineDirectory": "Engine directory",
+  "skippedCandidates": "{count, plural, =1{Skipped 1 aria2c candidate that could not run} other{Skipped {count} aria2c candidates that could not run}}",
+  "@skippedCandidates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerSummary": "Merged {total} trackers ({url} from subscriptions + {manual} manual)",
+  "@trackerSummary": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "url": {
+        "type": "int"
+      },
+      "manual": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerLastUpdated": "Last updated: {time}",
+  "@trackerLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshTracker": "Refresh trackers",
+  "proxyInvalid": "Invalid proxy address. Use host:port or http://host:port",
+  "invalidTracker": "Invalid tracker: {tracker}",
+  "@invalidTracker": {
+    "placeholders": {
+      "tracker": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSaveFailed": "Save failed: {error}",
+  "@settingsSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2Reinstalled": "aria2 reinstalled",
+  "reinstallFailed": "Reinstall failed: {error}",
+  "@reinstallFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "rpcKeyDisabledMessage": "RPC key is currently disabled",
+  "rpcKeyCopied": "RPC key copied",
+  "rpcKeyRegenerated": "A new RPC key was generated. Save to apply it.",
+  "engineNotStartedNoRpc": "The engine is not running; no RPC connection information is available.",
+  "rpcKeyDisabledLabel": "RPC key: disabled",
+  "rpcKeyLabel": "RPC key: {secret}",
+  "@rpcKeyLabel": {
+    "placeholders": {
+      "secret": {
+        "type": "String"
+      }
+    }
+  },
+  "rpcInfoCopied": "RPC connection information copied",
+  "invalidSubscriptionUrl": "Enter a valid http/https subscription URL",
+  "subscriptionExists": "This subscription URL already exists",
+  "validateDownloadDirRequired": "Enter the default download directory",
+  "validateFileNotFound": "File does not exist",
+  "validateSpeedLimit": "Invalid format, for example 1M or 500K",
+  "validateRpcPort": "Port must be between 0 and 65535 (0 means automatic)",
+  "validateProxy": "Enter host:port or http://host:port",
+  "downloadLinksLabel": "Download links",
+  "downloadLinksHint": "One link per line. Supports HTTP/HTTPS/FTP/Magnet\nLocal .torrent file paths are also accepted",
+  "chooseTorrentFile": "Choose torrent file",
+  "supportedFormatsHint": "Supports HTTP, HTTPS, FTP, magnet links, and .torrent/.metalink files.",
+  "saveDirectoryLabel": "Save to",
+  "saveFileNameOptional": "File name (optional)",
+  "saveFileNameHint": "Only applies to a single link",
+  "startDownload": "Start download",
+  "enterLinkOrTorrent": "Enter download links, or select a .torrent / .metalink file.",
+  "enterSaveDirectory": "Enter the save directory.",
+  "selectFile": "Select file",
+  "selectFolder": "Select folder",
+  "upOneLevel": "Parent folder",
+  "refresh": "Refresh",
+  "useThisFolder": "Use this folder",
+  "selectThisFolder": "Select this folder",
+  "noEntries": "No items available",
+  "cannotReadFolder": "Cannot read folder: {error}",
+  "@cannotReadFolder": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2SourceCustom": "User specified",
+  "aria2SourceCache": "faria2 cache",
+  "aria2SourceSystem": "System PATH",
+  "durationDays": "{days}d {hours}:{minutes}",
+  "@durationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "engineNotStarted": "Not started",
+  "enginePreparingSearch": "Locating aria2c…",
+  "engineDownloadingMissing": "aria2c was not found. Downloading aria2 {version} for this system…",
+  "@engineDownloadingMissing": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloadingBroken": "Existing aria2c cannot run. Downloading aria2 {version} for this system…",
+  "@engineDownloadingBroken": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloading": "Downloading aria2 {version}…",
+  "@engineDownloading": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloadingReceived": "Downloading aria2 {version}… ({received})",
+  "@engineDownloadingReceived": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloadingProgress": "Downloading aria2 {version}… {received} / {total}",
+  "@engineDownloadingProgress": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "engineExtracting": "Extracting aria2…",
+  "engineVerifying": "Verifying aria2…",
+  "engineInstalled": "aria2 {version} is ready",
+  "@engineInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineStarting": "Starting aria2c…",
+  "engineReady": "aria2c {version} is ready",
+  "@engineReady": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineStartFailed": "aria2c failed to start",
+  "engineStopped": "Stopped",
+  "engineExited": "aria2c exited",
+  "engineExitedUnexpectedly": "aria2c exited unexpectedly (code {code}).",
+  "@engineExitedUnexpectedly": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProbeFailures": "The following aria2c binaries were found but cannot run:\n{details}",
+  "@engineProbeFailures": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProbeEntry": "{path} ({source}): {detail}",
+  "@engineProbeEntry": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "engineGenericError": "Error starting aria2c: {error}",
+  "@engineGenericError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineCannotRun": "Cannot run",
+  "engineStartTimeout": "aria2c did not become reachable on local RPC port {port} in time.",
+  "@engineStartTimeout": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProxyInvalid": "Invalid network proxy: {address}",
+  "@engineProxyInvalid": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProxyInvalidDetail": "Use host:port or http://host:port; SOCKS and authenticated proxies are not supported.",
+  "aria2Downloading": "Downloading aria2 {version}…",
+  "@aria2Downloading": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2DownloadingReceived": "Downloading aria2 {version}… ({received})",
+  "@aria2DownloadingReceived": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2DownloadingProgress": "Downloading aria2 {version}… {received} / {total}",
+  "@aria2DownloadingProgress": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2Extracting": "Extracting aria2…",
+  "aria2Verifying": "Verifying aria2…",
+  "aria2Installed": "aria2 {version} is ready",
+  "@aria2Installed": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ProbeFailed": "The downloaded aria2c cannot run; it may not match this system.\n{detail}",
+  "@aria2ProbeFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2InstalledProbeFailed": "aria2c cannot run after installation: {path}\n{detail}",
+  "@aria2InstalledProbeFailed": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2InstallFailed": "Failed to install aria2 (source: {url}). Check the network connection and try again.",
+  "@aria2InstallFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ArchiveInvalid": "Cannot parse the aria2 archive.",
+  "aria2ArchiveMissingBinary": "{binary} was not found in the archive.",
+  "@aria2ArchiveMissingBinary": {
+    "placeholders": {
+      "binary": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ArchiveEmptyBinary": "{binary} in the archive is empty.",
+  "@aria2ArchiveEmptyBinary": {
+    "placeholders": {
+      "binary": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ChmodFailed": "Cannot make aria2c executable.",
+  "rpcClientClosed": "RPC client is closed",
+  "rpcTimeout": "Connecting to aria2 timed out",
+  "rpcConnectionFailed": "Cannot connect to aria2: {message}",
+  "@rpcConnectionFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "rpcHttpStatus": "aria2 RPC returned HTTP {status}",
+  "@rpcHttpStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "rpcInvalidResponse": "Cannot parse aria2 response",
+  "rpcInvalidResponseBody": "aria2 returned an invalid response",
+  "rpcCallFailed": "aria2 call failed",
+  "rpcNoVersion": "aria2 did not return version information",
+  "rpcNoTaskStatus": "aria2 did not return task status",
+  "fileNotFound": "File does not exist: {path}",
+  "@fileNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedTorrentFile": "Only .torrent and .metalink files are supported",
+  "engineNotReadyTryAgain": "aria2 is not ready yet. Please try again shortly.",
+  "downloadConnectTimeout": "Connection to download server timed out: {url}",
+  "@downloadConnectTimeout": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadHttpFailed": "Download failed (HTTP {status}): {url}",
+  "@downloadHttpFailed": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ProcessStartFailed": "Cannot start aria2c: {path}",
+  "@aria2ProcessStartFailed": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedSystemArch": "This system/architecture is not supported (only Windows x64/x86 and Linux x64/arm64/arm/x86).",
+  "noAria2Asset": "No prebuilt aria2 package is available for {os}/{arch}.",
+  "@noAria2Asset": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      },
+      "arch": {
+        "type": "String"
+      }
+    }
+  },
+  "exitCodeDetail": "Exit code {code}",
+  "@exitCodeDetail": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "trayShow": "Show",
+  "trayAddDownload": "Add download",
+  "trayPauseAll": "Pause all",
+  "trayResumeAll": "Resume all",
+  "trayOpenDownloadFolder": "Open download folder",
+  "trayQuit": "Quit",
+  "trayTooltip": "faria2 · ↓ {speed} · {active} active / {waiting} waiting",
+  "@trayTooltip": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "active": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "trayEngineTooltip": "faria2 · {status}",
+  "@trayEngineTooltip": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ProcessProxyEnvIgnored": "Ignored system proxy environment variables; the proxy is controlled by the in-app Network proxy setting.",
+  "copyEndpointTooltip": "Copy {label} address",
+  "@copyEndpointTooltip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "endpointCopied": "{label} address copied",
+  "@endpointCopied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceSection": "Appearance",
+  "fontLabel": "Font",
+  "fontSourceDefault": "Default",
+  "fontSourceSystem": "System font",
+  "fontSourceFile": "Font file",
+  "systemFontLabel": "System font",
+  "systemFontHint": "Select a system font",
+  "noSystemFonts": "No system fonts were found",
+  "fontFileLabel": "Font file",
+  "fontFileHint": "Choose a .ttf or .otf file",
+  "chooseFontFile": "Choose font file",
+  "fontFileHelp": "The selected font is copied into the faria2 cache and loaded at runtime.",
+  "fontPreview": "Font preview: faria2 download Abc 123 你好",
+  "selectSystemFontFirst": "Select a system font first",
+  "selectFontFileFirst": "Choose a font file first",
+  "fontFileMissing": "Font file does not exist: {path}",
+  "@fontFileMissing": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "fontLoadFailed": "Cannot load font: {path}",
+  "@fontLoadFailed": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "redownload": "Redownload",
+  "redownloadConfirmTitle": "Redownload this task?",
+  "redownloadConfirmBody": "The existing files for \"{name}\" will be deleted, then the download will start again. This cannot be undone.",
+  "@redownloadConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "redownloadStarted": "Redownload started",
+  "redownloadUnavailable": "This task has no URI or magnet link to redownload.",
+  "generalTab": "General",
+  "aria2Tab": "aria2",
+  "checkFormFields": "Please check the form fields.",
+  "updateSection": "Software update",
+  "currentVersion": "Current version: {version}",
+  "@currentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateManualHint": "Updates are checked only when you click the button. faria2 never updates automatically.",
+  "checkForUpdates": "Check for updates",
+  "checkingUpdates": "Checking for updates…",
+  "upToDate": "You are up to date (v{version}).",
+  "@upToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAvailable": "New version available: v{version}",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadAndInstall": "Download and install",
+  "downloadingUpdate": "Downloading update… {percent}%",
+  "@downloadingUpdate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "installingUpdate": "Installing update. faria2 will restart…",
+  "updateGithubStatus": "GitHub returned HTTP {status}.",
+  "@updateGithubStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "updateInvalidResponse": "GitHub returned an invalid response.",
+  "updateNoAsset": "No update package is available for this system.",
+  "updateNetworkFailed": "Update check failed: {error}",
+  "@updateNetworkFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDigestMismatch": "The downloaded update package failed verification.",
+  "updateArchiveInvalid": "The update package is invalid or unsupported.",
+  "updateMissingExecutable": "The update package does not contain faria2.",
+  "updateTargetNotWritable": "The faria2 directory is not writable. Move faria2 to a writable folder and try again.",
+  "updatePrepareFailed": "Failed to prepare the update: {detail}",
+  "@updatePrepareFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "updateConfirmTitle": "Install update?",
+  "updateConfirmBody": "faria2 will download and install v{version}, then restart. Save your work before continuing.",
+  "@updateConfirmBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "installUpdate": "Install and restart"
+}

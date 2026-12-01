@@ -21,6 +21,7 @@ RPC 密钥是可选项：可在设置中修改、重新生成或留空关闭认�
 - 支持 HTTP / HTTPS / FTP / SFTP / 磁力链接，以及 `.torrent`、`.metalink` 文件
 - 任务列表：进度、速度、剩余时间、连接数、错误信息
 - 单个任务与全局的暂停 / 继续，清除已完成记录
+- 重新下载：任务菜单中可删除旧文件并从原链接重新开始
 - 移除任务，可选择同时删除已下载文件
 - 下载目录、同时下载数、连接数、分片数、全局限速、RPC 端口与可选 RPC 密钥等设置
 - 网络代理开关（默认 `127.0.0.1:7890`）：aria2c 下载与 faria2 自身的 HTTP 请求都走该代理
@@ -28,6 +29,8 @@ RPC 密钥是可选项：可在设置中修改、重新生成或留空关闭认�
   多来源合并去重后应用到种子/磁力下载
 - 启动时自动恢复上次的下载会话（aria2 session）
 - 跟随系统的浅色/深色主题
+- 字体：默认字体、系统字体、第三方 `.ttf`/`.otf` 字体文件；字体选择会保存并在启动时恢复
+- 手动检查 GitHub Release 更新，确认后下载、校验、安装并重启；不会自动检查或自动更新
 - 无系统默认标题栏：自绘标题栏（拖拽移动、双击最大化、最小化/最大化/关闭按钮），
   窗口四边与四角可拖拽缩放
 - 系统托盘与后台运行：启动和关闭窗口时都可最小化到托盘，下载继续；托盘菜单可显示窗口、
@@ -72,6 +75,27 @@ python3 design/generate_icons.py
 生成脚本依赖 python3-gi（Pango/Cairo/GdkPixbuf + librsvg）与 ImageMagick。
 
 
+## 字体
+
+- **设置 → 外观 → 字体** 可选择默认字体、系统字体或第三方字体文件。
+- 系统字体通过 [system_fonts](https://pub-web.flutter-io.cn/packages/system_fonts) 枚举；
+  Linux 下会递归扫描 `/usr/share/fonts`、`/usr/local/share/fonts` 和用户字体目录，
+  Windows 下扫描系统字体目录。
+- 第三方字体支持 `.ttf` / `.otf`，选择后会复制到 faria2 缓存目录的 `fonts/` 下，
+  并用稳定别名通过 `FontLoader` 注册；设置中保存原始文件路径。
+- 如果字体文件被移动或删除，启动时会自动回退到默认字体，可在设置中重新选择。
+
+## 手动更新
+
+- 更新只在 **设置 → 常规 → 软件更新** 中点击 **检查更新** 时进行，不会在后台自动检查。
+- 版本来自 GitHub Release：
+  [lbfatcgf/faria2 releases](https://github.com/lbfatcgf/faria2/releases)。
+- 发现新版本后，需确认才会下载对应平台的发布包；下载完成后会校验 GitHub 提供的
+  SHA-256 摘要。
+- 更新包会先解压并复制到当前应用目录旁的新目录，随后启动一个安装助手；
+  faria2 退出后，助手替换应用目录并重启新版本。应用目录需要可写。
+- 当前版本常量位于 `lib/core/app_version.dart`，发版时需与 `pubspec.yaml` 保持同步。
+
 ## 开发
 
 需要 Flutter 3.47+（Dart 3.13+）。本项目使用 Flutter 3.47.7 / Dart 3.13.5 开发。
@@ -85,6 +109,35 @@ flutter run -d windows   # Windows（需在 Windows 上执行）
 Linux 构建依赖：`clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libx11-dev libxi-dev`
 （tray_manager 的原生托盘核心需要 X11/Xi 开发文件）。
 Windows 构建依赖：Visual Studio 2022（含“使用 C++ 的桌面开发”工作负载）。
+
+### 在 Zed 中断点调试
+
+项目已提供 [.zed/debug.json](.zed/debug.json)，在 Zed 中按 `F4` 打开调试配置，
+选择 **Flutter: Linux (debug)** 或 **Flutter: Windows (debug)** 即可启动并命中断点。
+需要先安装 Zed 的 Dart 扩展。
+
+## 架构（MVVM + Provider）
+
+- `lib/ui/viewmodels/` 中的 ViewModel 继承 `ChangeNotifier`，持有页面与对话框的
+  全部可变状态（表单控制器、加载/错误状态、窗口最大化状态等）。
+- 所有视图组件均为 `StatelessWidget`，通过 `provider` 的 `context.watch` 订阅
+  ViewModel，只负责渲染并把用户操作转发给 ViewModel。
+- `EngineController`、`DownloadManager`、`TrackerService` 等领域状态仍由各自的
+  `ChangeNotifier` 持有；ViewModel 订阅这些对象并把变化统一转发给视图。
+- ViewModel 通过消息队列把 SnackBar 文案交给视图，由视图在帧结束后展示，
+  避免在构建期间产生副作用。
+- 根组件 `Faria2App` 使用 `ChangeNotifierProvider<AppViewModel>` 提供启动流程、
+  设置、托盘和窗口生命周期状态。
+
+## 国际化（i18n）
+
+- 内置简体中文与英文，默认跟随系统语言；可在设置页的 **界面语言** 中切换为
+  “跟随系统 / 中文 / English”，选择会保存到设置文件。
+- 文案位于 `lib/l10n/app_en.arb` 与 `lib/l10n/app_zh.arb`，由 Flutter gen-l10n
+  生成 `AppLocalizations`；配置见 `l10n.yaml`。
+- Widget 通过 `AppLocalizations.of(context)` 获取文案；ViewModel 和核心服务通过
+  `lib/core/localization.dart` 的 `appL10n` 获取当前语言文案。
+- 修改 ARB 后运行 `flutter gen-l10n`（构建时也会自动生成）。
 
 ## 窗口与托盘
 
@@ -195,7 +248,8 @@ FARIA2_INTEGRATION=1 flutter test test/engine_integration_test.dart
 ```
 lib/
   main.dart                    应用入口
-  app.dart                     启动流程（路径、设置、引擎、生命周期）
+  app.dart                     根组件（Provider + AppViewModel）
+  l10n/                        中英文 ARB 与生成的 AppLocalizations
   core/
     app_paths.dart             缓存/配置/下载目录
     app_settings.dart          设置持久化
@@ -214,8 +268,14 @@ lib/
     tray_service.dart          系统托盘图标与菜单
     platform_launcher.dart     打开文件/文件夹
     formatting.dart            大小/速度/时间格式化
+    font_service.dart          系统字体与第三方字体文件加载
+    update_service.dart        GitHub Release 检查、下载、校验与安装
+    localization.dart          非 Widget 层当前语言访问
+    app_version.dart           当前应用版本常量
     models/                    任务与全局状态模型
   ui/                          主界面、设置、添加任务、控件
+    viewmodels/                MVVM 状态层（页面与对话框的 ViewModel）
+    view_messages.dart         ViewModel 消息 -> SnackBar
     window/                    无边框标题栏、窗口缩放、WindowShell
 assets/icons/                  应用图标（SVG/PNG/ICO）
 design/generate_icons.py       图标生成脚本
@@ -223,6 +283,7 @@ scripts/                       本地 Linux/Windows 发布打包脚本
 .github/workflows/             GitHub Actions 自动构建与发布
 test/                          单元测试与端到端测试
 LICENSE                        MIT 许可证
+l10n.yaml                      gen-l10n 配置
 ```
 
 ## 常见问题

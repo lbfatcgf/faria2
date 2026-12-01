@@ -33,7 +33,7 @@ void main() {
       final installer = Aria2Installer(
         cacheDir: cache,
         asset: asset,
-        onProgress: (stage, progress) {},
+        onProgress: (stage, progress, received, total) {},
       );
       final location = await installer.install();
       expect(File(location.path).existsSync(), isTrue);

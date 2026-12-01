@@ -6,6 +6,7 @@ import 'package:tray_manager/tray_manager.dart';
 
 import 'app_paths.dart';
 import 'formatting.dart';
+import 'localization.dart';
 import 'models/global_stat.dart';
 
 /// Owns the system tray icon and its context menu.
@@ -87,28 +88,29 @@ class TrayService {
         return false;
       }
 
+      final l10n = appL10n;
       final showItem = MenuItem.createWithLabelAndType(
-        '显示',
+        l10n.trayShow,
         MenuItemType.normal,
       );
       final addItem = MenuItem.createWithLabelAndType(
-        '添加下载',
+        l10n.trayAddDownload,
         MenuItemType.normal,
       );
       final pauseItem = MenuItem.createWithLabelAndType(
-        '全部暂停',
+        l10n.trayPauseAll,
         MenuItemType.normal,
       );
       final resumeItem = MenuItem.createWithLabelAndType(
-        '全部继续',
+        l10n.trayResumeAll,
         MenuItemType.normal,
       );
       final folderItem = MenuItem.createWithLabelAndType(
-        '打开下载目录',
+        l10n.trayOpenDownloadFolder,
         MenuItemType.normal,
       );
       final quitItem = MenuItem.createWithLabelAndType(
-        '退出',
+        l10n.trayQuit,
         MenuItemType.normal,
       );
 
@@ -181,10 +183,20 @@ class TrayService {
       return;
     }
     try {
+      final l10n = appL10n;
+      _showItem?.label = l10n.trayShow;
+      _addItem?.label = l10n.trayAddDownload;
+      _pauseItem?.label = l10n.trayPauseAll;
+      _resumeItem?.label = l10n.trayResumeAll;
+      _folderItem?.label = l10n.trayOpenDownloadFolder;
+      _quitItem?.label = l10n.trayQuit;
       final tooltip = engineReady
-          ? 'faria2 · ↓ ${formatSpeed(stat.downloadSpeed)} · '
-                '活跃 ${stat.numActive} / 等待 ${stat.numWaiting}'
-          : 'faria2 · $engineStatus';
+          ? l10n.trayTooltip(
+              formatSpeed(stat.downloadSpeed),
+              stat.numActive,
+              stat.numWaiting,
+            )
+          : l10n.trayEngineTooltip(engineStatus);
       _icon?.setTooltip(tooltip);
       _pauseItem?.isEnabled = engineReady && canPause;
       _resumeItem?.isEnabled = engineReady && canResume;

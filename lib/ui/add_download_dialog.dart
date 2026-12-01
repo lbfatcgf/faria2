@@ -1,95 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../l10n/app_localizations.dart';
+import 'viewmodels/add_download_view_model.dart';
 import 'widgets/path_picker_dialog.dart';
 
-/// Values collected by [AddDownloadDialog].
-class AddDownloadRequest {
-  const AddDownloadRequest({required this.inputs, this.dir, this.out});
-
-  final List<String> inputs;
-  final String? dir;
-  final String? out;
-}
-
 /// Dialog for adding one or more links (one per line) or torrent files.
-class AddDownloadDialog extends StatefulWidget {
+class AddDownloadDialog extends StatelessWidget {
   const AddDownloadDialog({super.key, required this.defaultDir});
 
   final String defaultDir;
 
   @override
-  State<AddDownloadDialog> createState() => _AddDownloadDialogState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<AddDownloadViewModel>(
+      create: (_) => AddDownloadViewModel(defaultDir: defaultDir),
+      child: const _AddDownloadView(),
+    );
+  }
 }
 
-class _AddDownloadDialogState extends State<AddDownloadDialog> {
-  late final TextEditingController _links;
-  late final TextEditingController _dir;
-  late final TextEditingController _out;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _links = TextEditingController();
-    _dir = TextEditingController(text: widget.defaultDir);
-    _out = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _links.dispose();
-    _dir.dispose();
-    _out.dispose();
-    super.dispose();
-  }
-
-  Future<void> _pickTorrent() async {
-    final path = await showDialog<String>(
-      context: context,
-      builder: (context) => PathPickerDialog(
-        initialPath: widget.defaultDir,
-        selectFile: true,
-        fileExtensions: const <String>['.torrent', '.metalink', '.meta4'],
-      ),
-    );
-    if (path == null || !mounted) {
-      return;
-    }
-    final current = _links.text.trim();
-    _links.text = current.isEmpty ? path : '$current\n$path';
-    setState(() {});
-  }
-
-  void _submit() {
-    final inputs = _links.text
-        .split(RegExp(r'[\r\n]+'))
-        .map((line) => line.trim())
-        .where((line) => line.isNotEmpty)
-        .toList();
-    if (inputs.isEmpty) {
-      setState(() => _error = '请输入下载链接，或选择一个 .torrent / .metalink 文件。');
-      return;
-    }
-    final dir = _dir.text.trim();
-    if (dir.isEmpty) {
-      setState(() => _error = '请填写保存目录。');
-      return;
-    }
-    final out = _out.text.trim();
-    Navigator.of(context).pop(
-      AddDownloadRequest(
-        inputs: inputs,
-        dir: dir,
-        out: out.isEmpty ? null : out,
-      ),
-    );
-  }
+class _AddDownloadView extends StatelessWidget {
+  const _AddDownloadView();
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final viewModel = context.watch<AddDownloadViewModel>();
     final scheme = Theme.of(context).colorScheme;
     return AlertDialog(
-      title: const Text('新建下载'),
+      title: Text(l10n.newDownload),
       content: SizedBox(
         width: 560,
         child: SingleChildScrollView(
@@ -98,15 +38,13 @@ class _AddDownloadDialogState extends State<AddDownloadDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               TextField(
-                controller: _links,
+                controller: viewModel.links,
                 minLines: 4,
                 maxLines: 8,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  labelText: '下载链接',
-                  hintText:
-                      '每行一个链接，支持 HTTP/HTTPS/FTP/Magnet\n'
-                      '也可以粘贴本地 .torrent 文件路径',
+                decoration: InputDecoration(
+                  labelText: l10n.downloadLinksLabel,
+                  hintText: l10n.downloadLinksHint,
                   alignLabelWithHint: true,
                 ),
               ),
@@ -114,14 +52,14 @@ class _AddDownloadDialogState extends State<AddDownloadDialog> {
               Row(
                 children: <Widget>[
                   OutlinedButton.icon(
-                    onPressed: _pickTorrent,
+                    onPressed: () => _pickTorrent(context, viewModel),
                     icon: const Icon(Icons.attach_file, size: 18),
-                    label: const Text('选择种子文件'),
+                    label: Text(l10n.chooseTorrentFile),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      '支持 HTTP、HTTPS、FTP、磁力链接以及 .torrent/.metalink 文件。',
+                      l10n.supportedFormatsHint,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -131,23 +69,23 @@ class _AddDownloadDialogState extends State<AddDownloadDialog> {
               ),
               const SizedBox(height: 16),
               TextField(
-                controller: _dir,
-                decoration: const InputDecoration(
-                  labelText: '保存目录',
-                  prefixIcon: Icon(Icons.folder_outlined),
+                controller: viewModel.dir,
+                decoration: InputDecoration(
+                  labelText: l10n.saveDirectoryLabel,
+                  prefixIcon: const Icon(Icons.folder_outlined),
                 ),
               ),
               const SizedBox(height: 16),
               TextField(
-                controller: _out,
-                decoration: const InputDecoration(
-                  labelText: '保存文件名（可选）',
-                  hintText: '仅对单个链接有效',
+                controller: viewModel.out,
+                decoration: InputDecoration(
+                  labelText: l10n.saveFileNameOptional,
+                  hintText: l10n.saveFileNameHint,
                 ),
               ),
-              if (_error != null) ...<Widget>[
+              if (viewModel.error != null) ...<Widget>[
                 const SizedBox(height: 14),
-                Text(_error!, style: TextStyle(color: scheme.error)),
+                Text(viewModel.error!, style: TextStyle(color: scheme.error)),
               ],
             ],
           ),
@@ -156,14 +94,38 @@ class _AddDownloadDialogState extends State<AddDownloadDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(l10n.cancel),
         ),
         FilledButton.icon(
-          onPressed: _submit,
+          onPressed: () => _submit(context, viewModel),
           icon: const Icon(Icons.download),
-          label: const Text('开始下载'),
+          label: Text(l10n.startDownload),
         ),
       ],
     );
+  }
+
+  Future<void> _pickTorrent(
+    BuildContext context,
+    AddDownloadViewModel viewModel,
+  ) async {
+    final path = await showDialog<String>(
+      context: context,
+      builder: (context) => PathPickerDialog(
+        initialPath: viewModel.defaultDir,
+        selectFile: true,
+        fileExtensions: const <String>['.torrent', '.metalink', '.meta4'],
+      ),
+    );
+    if (path != null && !viewModel.isDisposed) {
+      viewModel.addPickedPath(path);
+    }
+  }
+
+  void _submit(BuildContext context, AddDownloadViewModel viewModel) {
+    final request = viewModel.submit();
+    if (request != null) {
+      Navigator.of(context).pop(request);
+    }
   }
 }

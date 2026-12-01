@@ -1,0 +1,859 @@
+{
+  "@@locale": "zh",
+  "retry": "重试",
+  "cancel": "取消",
+  "save": "保存",
+  "delete": "删除",
+  "settings": "设置",
+  "close": "关闭",
+  "minimize": "最小化",
+  "maximize": "最大化",
+  "restore": "还原",
+  "unknown": "未知",
+  "unknownError": "未知错误",
+  "idle": "空闲",
+  "running": "运行中",
+  "notFound": "尚未找到",
+  "enabled": "已启用",
+  "disabled": "未启用",
+  "appInitializing": "正在初始化下载引擎…",
+  "appStartupFailed": "faria2 无法启动",
+  "appUnsupportedPlatform": "faria2 目前仅支持 Windows 与 Linux。",
+  "trayUnavailableLog": "系统托盘不可用，关闭窗口时将退出。",
+  "downloadList": "下载列表",
+  "openDownloadFolder": "打开下载目录",
+  "pauseAll": "全部暂停",
+  "resumeAll": "全部继续",
+  "clearCompleted": "清除已结束记录",
+  "newDownload": "新建下载",
+  "noDownloadsTitle": "还没有下载任务",
+  "noDownloadsHint": "点击“新建下载”，添加 HTTP/HTTPS/FTP/磁力链接或种子文件。",
+  "removeAndDeleteFilesTitle": "移除并删除文件？",
+  "engineNotReady": "aria2 引擎尚未就绪，请稍后再试",
+  "unrecognizedInput": "无法识别的链接或文件：{input}",
+  "@unrecognizedInput": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksAdded": "{count, plural, other{已添加 {count} 个任务}}",
+  "@tasksAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFailed": "添加失败：{error}",
+  "@addFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "copiedDownloadLink": "已复制下载链接",
+  "taskRemoved": "已移除任务",
+  "taskRemovedWithFiles": "{count, plural, other{已移除任务并删除 {count} 个文件}}",
+  "@taskRemovedWithFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "operationFailed": "操作失败：{error}",
+  "@operationFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedAll": "已暂停全部任务",
+  "resumedAll": "已继续全部任务",
+  "clearedCompleted": "已清除已结束记录",
+  "deleteAllFilesConfirm": "{count, plural, other{将删除“{name}”的全部 {count} 个文件，此操作无法撤销。}}",
+  "@deleteAllFilesConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteFileConfirm": "将删除“{name}”的下载文件，此操作无法撤销。",
+  "@deleteFileConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskStateMetadata": "正在获取元数据",
+  "taskStateDownloading": "下载中",
+  "taskStateWaiting": "等待中",
+  "taskStatePaused": "已暂停",
+  "taskStateComplete": "已完成",
+  "taskStateError": "出错",
+  "taskStateRemoved": "已移除",
+  "taskStateUnknown": "未知状态",
+  "moreActions": "更多操作",
+  "parsingMagnet": "正在解析磁力链接，获取文件列表…",
+  "downloadFailedWithCode": "下载失败（错误码 {code}）",
+  "@downloadFailedWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "completedWithSize": "已完成 · {size}",
+  "@completedWithSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "剩余 {time}",
+  "@remainingTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "connections": "{count, plural, other{{count} 连接}}",
+  "@connections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resume": "继续",
+  "pause": "暂停",
+  "openContainingFolder": "打开所在文件夹",
+  "openFile": "打开文件",
+  "copyDownloadLink": "复制下载链接",
+  "removeTask": "移除任务",
+  "removeTaskWithFiles": "移除并删除文件",
+  "unnamedFile": "未命名文件",
+  "activeWaiting": "活跃 {active} · 等待 {waiting}",
+  "@activeWaiting": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "closeToTray": "关闭（最小化到托盘）",
+  "transferSummary": "↓ {speed} · {count, plural, other{{count} 活跃}}",
+  "@transferSummary": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engineBootstrapFailedTitle": "下载引擎启动失败",
+  "enginePreparingTitle": "正在准备下载引擎",
+  "engineFirstStartHint": "首次启动会自动下载 aria2 引擎到 faria2 的缓存目录，请保持网络畅通。",
+  "engineProgressPercent": "已完成 {percent}%",
+  "@engineProgressPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "engineInstallHint": "faria2 会在缓存目录中安装 aria2。若网络不可用，也可以在设置中手动指定系统里已有的 aria2c。",
+  "retryStart": "重试启动",
+  "reinstallAria2": "重新安装 aria2",
+  "openCacheDirectory": "打开缓存目录",
+  "viewLog": "查看日志",
+  "cacheDirectory": "缓存目录：{path}",
+  "@cacheDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadSection": "下载",
+  "defaultDownloadDir": "默认下载目录",
+  "chooseFolder": "选择文件夹",
+  "interfaceTheme": "界面主题",
+  "themeSystem": "跟随系统",
+  "themeLight": "浅色",
+  "themeDark": "深色",
+  "languageLabel": "界面语言",
+  "languageSystem": "跟随系统",
+  "languageChinese": "中文",
+  "languageEnglish": "English",
+  "windowTraySection": "窗口与托盘",
+  "startMinimizedTitle": "启动时最小化到系统托盘",
+  "startMinimizedSubtitle": "启动后不显示主窗口，可从托盘菜单显示；托盘不可用时会自动显示窗口。",
+  "minimizeToTrayTitle": "关闭窗口时最小化到系统托盘",
+  "minimizeToTraySubtitle": "在后台继续下载；可通过托盘菜单重新打开窗口、暂停任务或退出。",
+  "trayHint": "托盘图标依赖桌面环境支持（GNOME 需要 AppIndicator 扩展）。托盘不可用时，关闭窗口会直接退出应用。",
+  "aria2EngineSection": "aria2 引擎",
+  "aria2cPathOptional": "aria2c 路径（可选）",
+  "aria2cPathHint": "留空则由 faria2 自动查找或安装",
+  "chooseAria2c": "选择 aria2c",
+  "restartEngine": "重启引擎",
+  "connectionSpeedSection": "连接与速度",
+  "maxConcurrentDownloadsLabel": "最大同时下载数",
+  "maxConcurrentDownloadsDescription": "同时进行的下载任务数量",
+  "maxConnectionsPerServerLabel": "单服务器连接数",
+  "maxConnectionsPerServerDescription": "每个服务器允许的最大连接数",
+  "splitLabel": "分片数",
+  "splitDescription": "每个文件切分的下载分片数量",
+  "speedLimitOptional": "全局下载限速（可选）",
+  "speedLimitHint": "例如 1M、500K，留空表示不限速",
+  "rpcPortLabel": "aria2 RPC 端口",
+  "rpcPortHint": "留空或 0 优先使用 16800，被占用时自动选择空闲端口",
+  "rpcSecretOptional": "RPC 密钥（可选）",
+  "rpcSecretHint": "留空表示不启用密钥",
+  "rpcSecretHelper": "aria2 RPC 仅监听 127.0.0.1；留空时本机任意程序均可调用。",
+  "copyKey": "复制密钥",
+  "regenerate": "重新生成",
+  "networkProxySection": "网络代理",
+  "useProxyTitle": "使用网络代理",
+  "useProxySubtitle": "aria2c 与 faria2 的网络请求都会经过此代理",
+  "proxyAddressLabel": "代理地址",
+  "proxyAddressHint": "127.0.0.1:7890",
+  "proxyAddressHelper": "支持 host:port 或 http://host:port；暂不支持 SOCKS 与认证代理。",
+  "defaultSubscriptionLinks": "默认订阅链接",
+  "extraSubscriptionLinks": "额外订阅链接",
+  "noExtraLinks": "暂无额外链接",
+  "deleteLink": "删除链接",
+  "addSubscriptionLink": "添加订阅链接",
+  "addSubscriptionLinkHint": "https://example.com/trackers.txt",
+  "addLink": "添加链接",
+  "manualTracker": "手动 Tracker",
+  "manualTrackerHint": "udp://tracker.example.com:6969/announce\n每行一个",
+  "manualTrackerHelp": "手动输入的 tracker 会与订阅链接获取的列表合并并去重，不会覆盖或影响订阅结果。",
+  "aboutSection": "关于",
+  "aboutDescription": "faria2 是一个基于 aria2 的跨平台下载器。启动时自动寻找系统中的 aria2c；如果找不到，会为当前操作系统下载 aria2 并安装到 faria2 的缓存目录，然后以本地 RPC 模式启动 aria2c。",
+  "cacheConfigDirs": "缓存目录：{cache}\n配置目录：{support}",
+  "@cacheConfigDirs": {
+    "placeholders": {
+      "cache": {
+        "type": "String"
+      },
+      "support": {
+        "type": "String"
+      }
+    }
+  },
+  "licenseDescription": "faria2 以 MIT 许可证发布。\naria2 是 GPLv2 软件，由 faria2 在运行时从官方发布渠道下载，不随应用一起分发。",
+  "openSourceLicenses": "开源许可",
+  "reinstallConfirmTitle": "重新安装 aria2？",
+  "reinstallConfirmBody": "将删除缺省缓存目录中的 aria2 引擎，并在下次启动时重新下载安装。手动指定的 aria2c 路径会被清除。",
+  "reinstall": "重新安装",
+  "executable": "可执行文件",
+  "source": "来源",
+  "rpcPortInfo": "RPC 端口",
+  "rpcAuth": "RPC 认证",
+  "rpcAuthDisabled": "未启用（无密钥）",
+  "rpcAuthEnabled": "已启用",
+  "copyConnectionInfo": "复制连接信息",
+  "rpcNoKeyHint": "外部程序可直接连接；RPC 仅监听 127.0.0.1。",
+  "rpcKeyHint": "外部程序连接时需在 JSON-RPC 参数首位携带 token:<RPC 密钥>。",
+  "engineDirectory": "引擎目录",
+  "skippedCandidates": "{count, plural, other{已跳过 {count} 个无法运行的 aria2c}}",
+  "@skippedCandidates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerSummary": "已合并 {total} 个 tracker（订阅 {url} + 手动 {manual}）",
+  "@trackerSummary": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "url": {
+        "type": "int"
+      },
+      "manual": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerLastUpdated": "最后更新：{time}",
+  "@trackerLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshTracker": "刷新 Tracker",
+  "proxyInvalid": "代理地址格式不正确，请使用 host:port 或 http://host:port",
+  "invalidTracker": "无效的 tracker：{tracker}",
+  "@invalidTracker": {
+    "placeholders": {
+      "tracker": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSaveFailed": "保存失败：{error}",
+  "@settingsSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2Reinstalled": "aria2 已重新安装",
+  "reinstallFailed": "重新安装失败：{error}",
+  "@reinstallFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "rpcKeyDisabledMessage": "当前未启用 RPC 密钥",
+  "rpcKeyCopied": "已复制 RPC 密钥",
+  "rpcKeyRegenerated": "已生成新的 RPC 密钥，保存后生效",
+  "engineNotStartedNoRpc": "引擎尚未启动，暂无 RPC 连接信息",
+  "rpcKeyDisabledLabel": "RPC 密钥: 未启用",
+  "rpcKeyLabel": "RPC 密钥: {secret}",
+  "@rpcKeyLabel": {
+    "placeholders": {
+      "secret": {
+        "type": "String"
+      }
+    }
+  },
+  "rpcInfoCopied": "已复制 RPC 连接信息",
+  "invalidSubscriptionUrl": "请输入有效的 http/https 订阅链接",
+  "subscriptionExists": "该订阅链接已存在",
+  "validateDownloadDirRequired": "请填写默认下载目录",
+  "validateFileNotFound": "文件不存在",
+  "validateSpeedLimit": "格式不正确，例如 1M 或 500K",
+  "validateRpcPort": "端口需在 0-65535 之间（0 表示自动）",
+  "validateProxy": "请输入 host:port 或 http://host:port",
+  "downloadLinksLabel": "下载链接",
+  "downloadLinksHint": "每行一个链接，支持 HTTP/HTTPS/FTP/Magnet\n也可以粘贴本地 .torrent 文件路径",
+  "chooseTorrentFile": "选择种子文件",
+  "supportedFormatsHint": "支持 HTTP、HTTPS、FTP、磁力链接以及 .torrent/.metalink 文件。",
+  "saveDirectoryLabel": "保存目录",
+  "saveFileNameOptional": "保存文件名（可选）",
+  "saveFileNameHint": "仅对单个链接有效",
+  "startDownload": "开始下载",
+  "enterLinkOrTorrent": "请输入下载链接，或选择一个 .torrent / .metalink 文件。",
+  "enterSaveDirectory": "请填写保存目录。",
+  "selectFile": "选择文件",
+  "selectFolder": "选择文件夹",
+  "upOneLevel": "上一级",
+  "refresh": "刷新",
+  "useThisFolder": "使用此文件夹",
+  "selectThisFolder": "选择此文件夹",
+  "noEntries": "这里没有可用的条目",
+  "cannotReadFolder": "无法读取文件夹：{error}",
+  "@cannotReadFolder": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2SourceCustom": "用户指定",
+  "aria2SourceCache": "faria2 缓存",
+  "aria2SourceSystem": "系统 PATH",
+  "durationDays": "{days}天 {hours}:{minutes}",
+  "@durationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "engineNotStarted": "尚未启动",
+  "enginePreparingSearch": "正在查找 aria2c…",
+  "engineDownloadingMissing": "未找到 aria2c，正在为当前系统下载 aria2 {version}…",
+  "@engineDownloadingMissing": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloadingBroken": "已有的 aria2c 无法运行，正在为当前系统下载 aria2 {version}…",
+  "@engineDownloadingBroken": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloading": "正在下载 aria2 {version}…",
+  "@engineDownloading": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloadingReceived": "正在下载 aria2 {version}… ({received})",
+  "@engineDownloadingReceived": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "engineDownloadingProgress": "正在下载 aria2 {version}… {received} / {total}",
+  "@engineDownloadingProgress": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "engineExtracting": "正在解压 aria2…",
+  "engineVerifying": "正在校验 aria2…",
+  "engineInstalled": "aria2 {version} 已就绪",
+  "@engineInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineStarting": "正在启动 aria2c…",
+  "engineReady": "aria2c {version} 已就绪",
+  "@engineReady": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "engineStartFailed": "aria2c 启动失败",
+  "engineStopped": "已停止",
+  "engineExited": "aria2c 已退出",
+  "engineExitedUnexpectedly": "aria2c 进程意外退出（退出码 {code}）。",
+  "@engineExitedUnexpectedly": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProbeFailures": "以下 aria2c 已找到但无法运行：\n{details}",
+  "@engineProbeFailures": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProbeEntry": "{path}（{source}）：{detail}",
+  "@engineProbeEntry": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "engineGenericError": "启动 aria2c 时发生错误：{error}",
+  "@engineGenericError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineCannotRun": "无法运行",
+  "engineStartTimeout": "aria2c 启动超时，无法连接本地 RPC 端口 {port}。",
+  "@engineStartTimeout": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProxyInvalid": "网络代理地址无效：{address}",
+  "@engineProxyInvalid": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProxyInvalidDetail": "请使用 host:port 或 http://host:port 格式；暂不支持 SOCKS 或需要认证的代理。",
+  "aria2Downloading": "正在下载 aria2 {version}…",
+  "@aria2Downloading": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2DownloadingReceived": "正在下载 aria2 {version}… ({received})",
+  "@aria2DownloadingReceived": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2DownloadingProgress": "正在下载 aria2 {version}… {received} / {total}",
+  "@aria2DownloadingProgress": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2Extracting": "正在解压 aria2…",
+  "aria2Verifying": "正在校验 aria2…",
+  "aria2Installed": "aria2 {version} 已就绪",
+  "@aria2Installed": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ProbeFailed": "下载的 aria2c 无法运行，可能不是当前系统的可执行文件。\n{detail}",
+  "@aria2ProbeFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2InstalledProbeFailed": "aria2c 安装后无法运行：{path}\n{detail}",
+  "@aria2InstalledProbeFailed": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2InstallFailed": "安装 aria2 失败（下载源：{url}）。请检查网络连接后重试。",
+  "@aria2InstallFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ArchiveInvalid": "无法解析 aria2 压缩包。",
+  "aria2ArchiveMissingBinary": "压缩包中未找到 {binary}。",
+  "@aria2ArchiveMissingBinary": {
+    "placeholders": {
+      "binary": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ArchiveEmptyBinary": "压缩包中的 {binary} 是空的。",
+  "@aria2ArchiveEmptyBinary": {
+    "placeholders": {
+      "binary": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ChmodFailed": "无法为 aria2c 添加可执行权限。",
+  "rpcClientClosed": "RPC 客户端已关闭",
+  "rpcTimeout": "连接 aria2 超时",
+  "rpcConnectionFailed": "无法连接 aria2：{message}",
+  "@rpcConnectionFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "rpcHttpStatus": "aria2 RPC 返回 HTTP {status}",
+  "@rpcHttpStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "rpcInvalidResponse": "无法解析 aria2 的响应",
+  "rpcInvalidResponseBody": "aria2 返回了无效的响应",
+  "rpcCallFailed": "aria2 调用失败",
+  "rpcNoVersion": "aria2 未返回版本信息",
+  "rpcNoTaskStatus": "aria2 未返回任务状态",
+  "fileNotFound": "文件不存在：{path}",
+  "@fileNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedTorrentFile": "仅支持 .torrent 与 .metalink 文件",
+  "engineNotReadyTryAgain": "aria2 尚未就绪，请稍后再试。",
+  "downloadConnectTimeout": "连接下载服务器超时：{url}",
+  "@downloadConnectTimeout": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadHttpFailed": "下载失败（HTTP {status}）：{url}",
+  "@downloadHttpFailed": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ProcessStartFailed": "无法启动 aria2c：{path}",
+  "@aria2ProcessStartFailed": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedSystemArch": "当前系统/架构不在支持范围内（仅支持 Windows x64/x86 与 Linux x64/arm64/arm/x86）。",
+  "noAria2Asset": "没有适用于 {os}/{arch} 的 aria2 预编译包。",
+  "@noAria2Asset": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      },
+      "arch": {
+        "type": "String"
+      }
+    }
+  },
+  "exitCodeDetail": "退出码 {code}",
+  "@exitCodeDetail": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "trayShow": "显示",
+  "trayAddDownload": "添加下载",
+  "trayPauseAll": "全部暂停",
+  "trayResumeAll": "全部继续",
+  "trayOpenDownloadFolder": "打开下载目录",
+  "trayQuit": "退出",
+  "trayTooltip": "faria2 · ↓ {speed} · 活跃 {active} / 等待 {waiting}",
+  "@trayTooltip": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "active": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "trayEngineTooltip": "faria2 · {status}",
+  "@trayEngineTooltip": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "aria2ProcessProxyEnvIgnored": "已忽略系统代理环境变量；代理由应用内“网络代理”设置控制",
+  "copyEndpointTooltip": "复制 {label} 地址",
+  "@copyEndpointTooltip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "endpointCopied": "{label} 地址已复制",
+  "@endpointCopied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceSection": "外观",
+  "fontLabel": "字体",
+  "fontSourceDefault": "默认字体",
+  "fontSourceSystem": "系统字体",
+  "fontSourceFile": "字体文件",
+  "systemFontLabel": "系统字体",
+  "systemFontHint": "选择一个系统字体",
+  "noSystemFonts": "未找到可用的系统字体",
+  "fontFileLabel": "字体文件",
+  "fontFileHint": "选择 .ttf 或 .otf 文件",
+  "chooseFontFile": "选择字体文件",
+  "fontFileHelp": "选中的字体会复制到 faria2 缓存目录并在运行时加载。",
+  "fontPreview": "字体预览：faria2 下载 Abc 123 你好",
+  "selectSystemFontFirst": "请先选择一个系统字体",
+  "selectFontFileFirst": "请选择一个字体文件",
+  "fontFileMissing": "字体文件不存在：{path}",
+  "@fontFileMissing": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "fontLoadFailed": "无法加载字体：{path}",
+  "@fontLoadFailed": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "redownload": "重新下载",
+  "redownloadConfirmTitle": "重新下载此任务？",
+  "redownloadConfirmBody": "将删除“{name}”的现有文件，然后重新开始下载。此操作无法撤销。",
+  "@redownloadConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "redownloadStarted": "已开始重新下载",
+  "redownloadUnavailable": "此任务没有可用于重新下载的链接或磁力信息。",
+  "generalTab": "常规",
+  "aria2Tab": "aria2",
+  "checkFormFields": "请检查表单中的输入。",
+  "updateSection": "软件更新",
+  "currentVersion": "当前版本：{version}",
+  "@currentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateManualHint": "仅在点击按钮时检查更新，faria2 不会自动更新。",
+  "checkForUpdates": "检查更新",
+  "checkingUpdates": "正在检查更新…",
+  "upToDate": "已是最新版本（v{version}）。",
+  "@upToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAvailable": "发现新版本：v{version}",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadAndInstall": "下载并安装",
+  "downloadingUpdate": "正在下载更新… {percent}%",
+  "@downloadingUpdate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "installingUpdate": "正在安装更新，faria2 即将重启…",
+  "updateGithubStatus": "GitHub 返回 HTTP {status}。",
+  "@updateGithubStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "updateInvalidResponse": "GitHub 返回了无效响应。",
+  "updateNoAsset": "当前系统没有可用的更新包。",
+  "updateNetworkFailed": "检查更新失败：{error}",
+  "@updateNetworkFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDigestMismatch": "下载的更新包校验失败。",
+  "updateArchiveInvalid": "更新包无效或格式不受支持。",
+  "updateMissingExecutable": "更新包中缺少 faria2。",
+  "updateTargetNotWritable": "faria2 所在目录不可写，请将其移动到可写目录后重试。",
+  "updatePrepareFailed": "准备更新失败：{detail}",
+  "@updatePrepareFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "updateConfirmTitle": "安装更新？",
+  "updateConfirmBody": "faria2 将下载并安装 v{version}，然后重启。继续前请保存工作。",
+  "@updateConfirmBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "installUpdate": "安装并重启"
+}

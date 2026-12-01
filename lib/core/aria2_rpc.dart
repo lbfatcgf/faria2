@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import 'models/download_task.dart';
+import 'localization.dart';
 import 'models/global_stat.dart';
 
 /// Error returned by the aria2 JSON-RPC endpoint or by the transport.
@@ -53,7 +54,7 @@ class Aria2Rpc {
   /// Sends a raw JSON-RPC request and returns the decoded `result`.
   Future<dynamic> call(String method, [List<Object?> params = const []]) async {
     if (_closed) {
-      throw Aria2RpcException(-32000, 'RPC 客户端已关闭');
+      throw Aria2RpcException(-32000, appL10n.rpcClientClosed);
     }
     final body = jsonEncode(<String, Object?>{
       'jsonrpc': '2.0',
@@ -72,17 +73,17 @@ class Aria2Rpc {
           )
           .timeout(timeout);
     } on TimeoutException {
-      throw Aria2RpcException(-32001, '连接 aria2 超时', method: method);
+      throw Aria2RpcException(-32001, appL10n.rpcTimeout, method: method);
     } on SocketException catch (error) {
       throw Aria2RpcException(
         -32002,
-        '无法连接 aria2：${error.message}',
+        appL10n.rpcConnectionFailed(error.message),
         method: method,
       );
     } on http.ClientException catch (error) {
       throw Aria2RpcException(
         -32002,
-        '无法连接 aria2：${error.message}',
+        appL10n.rpcConnectionFailed(error.message),
         method: method,
       );
     }
@@ -91,7 +92,7 @@ class Aria2Rpc {
     if (response.statusCode != 200) {
       throw Aria2RpcException(
         response.statusCode,
-        'aria2 RPC 返回 HTTP ${response.statusCode}',
+        appL10n.rpcHttpStatus(response.statusCode),
         method: method,
       );
     }
@@ -100,10 +101,18 @@ class Aria2Rpc {
     try {
       decoded = jsonDecode(text);
     } on Object {
-      throw Aria2RpcException(-32700, '无法解析 aria2 的响应', method: method);
+      throw Aria2RpcException(
+        -32700,
+        appL10n.rpcInvalidResponse,
+        method: method,
+      );
     }
     if (decoded is! Map<String, dynamic>) {
-      throw Aria2RpcException(-32700, 'aria2 返回了无效的响应', method: method);
+      throw Aria2RpcException(
+        -32700,
+        appL10n.rpcInvalidResponseBody,
+        method: method,
+      );
     }
     final error = decoded['error'];
     if (error is Map) {
@@ -111,7 +120,7 @@ class Aria2Rpc {
       final message = error['message'];
       throw Aria2RpcException(
         code is int ? code : -32000,
-        message is String ? message : 'aria2 调用失败',
+        message is String ? message : appL10n.rpcCallFailed,
         method: method,
       );
     }
@@ -132,7 +141,7 @@ class Aria2Rpc {
     if (result is Map && result['version'] is String) {
       return result['version'] as String;
     }
-    throw Aria2RpcException(-32603, 'aria2 未返回版本信息');
+    throw Aria2RpcException(-32603, appL10n.rpcNoVersion);
   }
 
   Future<GlobalStat> getGlobalStat() async {
@@ -218,7 +227,7 @@ class Aria2Rpc {
     if (result is Map<String, dynamic>) {
       return result;
     }
-    throw Aria2RpcException(-32603, 'aria2 未返回任务状态');
+    throw Aria2RpcException(-32603, appL10n.rpcNoTaskStatus);
   }
 
   Future<void> pause(String gid) async {

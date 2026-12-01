@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'localization.dart';
+
 /// Forces aria2's messages into the C locale so `--version` can be parsed
 /// regardless of the user's language. Debian/Ubuntu packages for example
 /// print `aria2 版本 1.37.0` under a Chinese locale.
@@ -56,7 +58,9 @@ Future<Aria2ProbeResult> probeAria2(
     if (result.exitCode != 0) {
       return Aria2ProbeResult(
         ok: false,
-        detail: output.isEmpty ? '退出码 ${result.exitCode}' : output,
+        detail: output.isEmpty
+            ? appL10n.exitCodeDetail(result.exitCode)
+            : output,
       );
     }
     return Aria2ProbeResult(

@@ -1,5 +1,7 @@
 import 'package:path/path.dart' as p;
 
+import '../localization.dart';
+
 /// The state reported by aria2 for a download.
 enum TaskState {
   active,
@@ -41,7 +43,7 @@ class DownloadFile {
   final bool selected;
   final String? uri;
 
-  String get name => path.isEmpty ? '未命名文件' : p.basename(path);
+  String get name => path.isEmpty ? appL10n.unnamedFile : p.basename(path);
 
   double get progress => length > 0 ? completedLength / length : 0;
 
@@ -201,6 +203,40 @@ class DownloadTask {
     return null;
   }
 
+  /// A URI that can be used to add this task again.
+  ///
+  /// Magnet links are preferred for BitTorrent tasks because file URIs may be
+  /// web seeds rather than the original torrent link.
+  String? get redownloadUri {
+    final first = firstUri?.trim();
+    if (first != null && first.toLowerCase().startsWith('magnet:')) {
+      return first;
+    }
+    final hash = infoHash?.trim();
+    if (hash != null && hash.isNotEmpty) {
+      final name = Uri.encodeComponent(torrentName ?? displayName);
+      final suffix = name.isEmpty ? '' : '&dn=$name';
+      return 'magnet:?xt=urn:btih:$hash$suffix';
+    }
+    // A torrent web-seed URI is not enough to recreate the torrent task; only
+    // offer redownload when the original magnet/torrent source is known.
+    if (torrentName != null && torrentName!.isNotEmpty) {
+      return null;
+    }
+    if (first != null && first.isNotEmpty) {
+      return first;
+    }
+    return null;
+  }
+
+  /// Whether this task can be removed and added again from its source URI.
+  bool get canRedownload {
+    return redownloadUri != null &&
+        (state == TaskState.complete ||
+            state == TaskState.error ||
+            state == TaskState.removed);
+  }
+
   /// The path of the downloaded file, or the target directory for torrents.
   String get contentPath {
     if (files.isEmpty) {
@@ -241,13 +277,16 @@ class DownloadTask {
 
   String get statusLabel {
     return switch (state) {
-      TaskState.active => isMetadataOnly ? '正在获取元数据' : '下载中',
-      TaskState.waiting => '等待中',
-      TaskState.paused => '已暂停',
-      TaskState.complete => '已完成',
-      TaskState.error => '出错',
-      TaskState.removed => '已移除',
-      TaskState.unknown => '未知状态',
+      TaskState.active =>
+        isMetadataOnly
+            ? appL10n.taskStateMetadata
+            : appL10n.taskStateDownloading,
+      TaskState.waiting => appL10n.taskStateWaiting,
+      TaskState.paused => appL10n.taskStatePaused,
+      TaskState.complete => appL10n.taskStateComplete,
+      TaskState.error => appL10n.taskStateError,
+      TaskState.removed => appL10n.taskStateRemoved,
+      TaskState.unknown => appL10n.taskStateUnknown,
     };
   }
 }

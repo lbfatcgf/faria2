@@ -5,10 +5,18 @@ import 'package:window_manager/window_manager.dart';
 
 import 'app.dart';
 import 'core/license_info.dart';
+import 'core/localization.dart';
+import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerFaria2License();
+  // Use the OS language for messages produced before the settings are loaded.
+  final languageCode =
+      WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  setAppLocalizations(
+    lookupAppLocalizations(Locale(languageCode == 'zh' ? 'zh' : 'en')),
+  );
   await windowManager.ensureInitialized();
 
   const options = WindowOptions(

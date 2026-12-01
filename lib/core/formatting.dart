@@ -1,3 +1,5 @@
+import 'localization.dart';
+
 /// Human readable formatting helpers shared by the UI.
 const List<String> _byteUnits = <String>[
   'B',
@@ -11,7 +13,7 @@ const List<String> _byteUnits = <String>[
 /// Formats a byte count such as `1536` into `1.5 KiB`.
 String formatBytes(int bytes, {int fractionDigits = 1}) {
   if (bytes < 0) {
-    return '未知';
+    return appL10n.unknown;
   }
   if (bytes < 1024) {
     return '$bytes B';
@@ -45,7 +47,7 @@ String formatDuration(Duration duration) {
   final seconds = duration.inSeconds.remainder(60);
   String two(int value) => value.toString().padLeft(2, '0');
   if (days > 0) {
-    return '$days天 ${two(hours)}:${two(minutes)}';
+    return appL10n.durationDays(days, two(hours), two(minutes));
   }
   return '${two(hours)}:${two(minutes)}:${two(seconds)}';
 }

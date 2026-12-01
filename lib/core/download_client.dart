@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
+import 'localization.dart';
+
 /// Raised when downloading an engine archive fails.
 class DownloadException implements Exception {
   DownloadException(this.message);
@@ -35,10 +37,14 @@ class DownloadClient {
         .send(request)
         .timeout(
           responseTimeout,
-          onTimeout: () => throw DownloadException('连接下载服务器超时：$url'),
+          onTimeout: () => throw DownloadException(
+            appL10n.downloadConnectTimeout(url.toString()),
+          ),
         );
     if (streamed.statusCode < 200 || streamed.statusCode >= 300) {
-      throw DownloadException('下载失败（HTTP ${streamed.statusCode}）：$url');
+      throw DownloadException(
+        appL10n.downloadHttpFailed(streamed.statusCode, url.toString()),
+      );
     }
     final total = streamed.contentLength;
     final sink = target.openWrite();

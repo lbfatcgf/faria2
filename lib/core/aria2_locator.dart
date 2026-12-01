@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'localization.dart';
+
 /// Where a usable aria2c binary was found.
 enum Aria2Source {
   /// User configured path from the settings page.
@@ -31,9 +33,9 @@ class Aria2Location {
 
   String get sourceLabel {
     return switch (source) {
-      Aria2Source.custom => '用户指定',
-      Aria2Source.cache => 'faria2 缓存',
-      Aria2Source.system => '系统 PATH',
+      Aria2Source.custom => appL10n.aria2SourceCustom,
+      Aria2Source.cache => appL10n.aria2SourceCache,
+      Aria2Source.system => appL10n.aria2SourceSystem,
     };
   }
 }

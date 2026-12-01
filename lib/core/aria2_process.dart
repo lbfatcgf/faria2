@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'localization.dart';
+
 /// Raised when the aria2c process cannot be started.
 class Aria2ProcessException implements Exception {
   Aria2ProcessException(this.message, {this.cause});
@@ -10,7 +12,7 @@ class Aria2ProcessException implements Exception {
   final Object? cause;
 
   @override
-  String toString() => cause == null ? message : '$message（$cause）';
+  String toString() => cause == null ? message : '$message ($cause)';
 }
 
 /// Owns the aria2c child process and forwards its output to a log file.
@@ -138,7 +140,9 @@ class Aria2Process {
     if (proxyEnvironmentKeys.any(
       (key) => (Platform.environment[key] ?? '').isNotEmpty,
     )) {
-      _writeLog('[${_timestamp()}] [faria2] 已忽略系统代理环境变量；代理由应用内“网络代理”设置控制');
+      _writeLog(
+        '[${_timestamp()}] [faria2] ${appL10n.aria2ProcessProxyEnvIgnored}',
+      );
     }
 
     Process process;
@@ -154,7 +158,10 @@ class Aria2Process {
     } on Object catch (error) {
       await _logSink?.close();
       _logSink = null;
-      throw Aria2ProcessException('无法启动 aria2c：$executable', cause: error);
+      throw Aria2ProcessException(
+        appL10n.aria2ProcessStartFailed(executable),
+        cause: error,
+      );
     }
 
     _process = process;

@@ -9,6 +9,10 @@ void main() {
     final settings = AppSettings.defaults('/tmp/downloads');
     expect(settings.rpcSecret.length, 32);
     expect(settings.themeMode, AppThemeMode.system);
+    expect(settings.language, AppLanguage.system);
+    expect(settings.fontSource, AppFontSource.defaultFont);
+    expect(settings.fontFamily, isEmpty);
+    expect(settings.fontPath, isEmpty);
     expect(settings.downloadDir, '/tmp/downloads');
     expect(settings.minimizeToTray, isTrue);
     expect(settings.startMinimized, isTrue);
@@ -29,6 +33,10 @@ void main() {
       aria2Path: '/usr/bin/aria2c',
       rpcSecret: 'secret',
       themeMode: AppThemeMode.dark,
+      language: AppLanguage.english,
+      fontSource: AppFontSource.file,
+      fontFamily: 'NotoSans',
+      fontPath: '/tmp/NotoSans.ttf',
       minimizeToTray: false,
       startMinimized: false,
       useProxy: true,
@@ -49,6 +57,10 @@ void main() {
     expect(restored.aria2Path, '/usr/bin/aria2c');
     expect(restored.rpcSecret, 'secret');
     expect(restored.themeMode, AppThemeMode.dark);
+    expect(restored.language, AppLanguage.english);
+    expect(restored.fontSource, AppFontSource.file);
+    expect(restored.fontFamily, 'NotoSans');
+    expect(restored.fontPath, '/tmp/NotoSans.ttf');
     expect(restored.minimizeToTray, isFalse);
     expect(restored.startMinimized, isFalse);
     expect(restored.useProxy, isTrue);
@@ -80,7 +92,7 @@ void main() {
     expect(settings.split, 1);
   });
 
-  test('engineEquals ignores the theme', () {
+  test('engineEquals ignores UI-only preferences', () {
     const base = AppSettings(downloadDir: '/d', rpcSecret: 's');
     expect(
       base.engineEquals(base.copyWith(themeMode: AppThemeMode.dark)),
@@ -88,6 +100,19 @@ void main() {
     );
     expect(base.engineEquals(base.copyWith(split: 2)), isFalse);
     expect(base.engineEquals(base.copyWith(startMinimized: false)), isTrue);
+    expect(
+      base.engineEquals(base.copyWith(language: AppLanguage.english)),
+      isTrue,
+    );
+    expect(
+      base.engineEquals(
+        base.copyWith(
+          fontSource: AppFontSource.file,
+          fontPath: '/tmp/font.ttf',
+        ),
+      ),
+      isTrue,
+    );
     expect(base.engineEquals(base.copyWith(useProxy: true)), isFalse);
     expect(
       base.engineEquals(base.copyWith(proxyUrl: '127.0.0.1:7891')),

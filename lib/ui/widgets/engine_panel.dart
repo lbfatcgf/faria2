@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_paths.dart';
 import '../../core/engine_controller.dart';
 import '../../core/platform_launcher.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Shown while the aria2 engine is being located, installed, started or when
 /// starting failed.
@@ -24,6 +25,7 @@ class EnginePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final failed = engine.phase == EnginePhase.failed;
@@ -69,7 +71,9 @@ class EnginePanel extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              failed ? '下载引擎启动失败' : '正在准备下载引擎',
+                              failed
+                                  ? l10n.engineBootstrapFailedTitle
+                                  : l10n.enginePreparingTitle,
                               style: theme.textTheme.titleMedium,
                             ),
                             const SizedBox(height: 2),
@@ -93,8 +97,10 @@ class EnginePanel extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       progress == null
-                          ? '首次启动会自动下载 aria2 引擎到 faria2 的缓存目录，请保持网络畅通。'
-                          : '已完成 ${(progress * 100).toStringAsFixed(0)}%',
+                          ? l10n.engineFirstStartHint
+                          : l10n.engineProgressPercent(
+                              (progress * 100).round(),
+                            ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -102,7 +108,7 @@ class EnginePanel extends StatelessWidget {
                   ],
                   if (failed) ...<Widget>[
                     SelectableText(
-                      engine.error ?? '未知错误',
+                      engine.error ?? l10n.unknownError,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: scheme.error,
                       ),
@@ -128,8 +134,7 @@ class EnginePanel extends StatelessWidget {
                     ],
                     const SizedBox(height: 12),
                     Text(
-                      'faria2 会在缓存目录中安装 aria2。若网络不可用，'
-                      '也可以在设置中手动指定系统里已有的 aria2c。',
+                      l10n.engineInstallHint,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -144,36 +149,36 @@ class EnginePanel extends StatelessWidget {
                         FilledButton.icon(
                           onPressed: onRetry,
                           icon: const Icon(Icons.refresh),
-                          label: const Text('重试启动'),
+                          label: Text(l10n.retryStart),
                         ),
                         OutlinedButton.icon(
                           onPressed: onReinstall,
                           icon: const Icon(Icons.replay),
-                          label: const Text('重新安装 aria2'),
+                          label: Text(l10n.reinstallAria2),
                         ),
                       ],
                       OutlinedButton.icon(
                         onPressed: onOpenSettings,
                         icon: const Icon(Icons.settings_outlined),
-                        label: const Text('设置'),
+                        label: Text(l10n.settings),
                       ),
                       OutlinedButton.icon(
                         onPressed: () =>
                             PlatformLauncher.openDirectory(paths.cacheDir.path),
                         icon: const Icon(Icons.folder_open),
-                        label: const Text('打开缓存目录'),
+                        label: Text(l10n.openCacheDirectory),
                       ),
                       OutlinedButton.icon(
                         onPressed: () =>
                             PlatformLauncher.openFile(paths.aria2LogFile.path),
                         icon: const Icon(Icons.description_outlined),
-                        label: const Text('查看日志'),
+                        label: Text(l10n.viewLog),
                       ),
                     ],
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    '缓存目录：${paths.cacheDir.path}',
+                    l10n.cacheDirectory(paths.cacheDir.path),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelSmall?.copyWith(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/download_manager.dart';
 import '../../core/engine_controller.dart';
 import '../../core/formatting.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Bottom bar with engine state and global transfer speeds.
 class StatusBar extends StatelessWidget {
@@ -13,6 +14,7 @@ class StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final stat = downloads.globalStat;
     final textStyle = Theme.of(
@@ -65,7 +67,7 @@ class StatusBar extends StatelessWidget {
                   if (!compact) ...<Widget>[
                     const SizedBox(width: 14),
                     Text(
-                      '活跃 ${stat.numActive} · 等待 ${stat.numWaiting}',
+                      l10n.activeWaiting(stat.numActive, stat.numWaiting),
                       style: textStyle,
                     ),
                   ],

@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
 import 'aria2_rpc.dart';
+import 'localization.dart';
 import 'models/download_task.dart';
 import 'models/global_stat.dart';
 
@@ -143,6 +144,7 @@ class DownloadManager extends ChangeNotifier {
     required List<String> urls,
     String? dir,
     String? out,
+    bool continueDownload = true,
   }) async {
     final rpc = _requireRpc();
     final gids = <String>[];
@@ -158,7 +160,7 @@ class DownloadManager extends ChangeNotifier {
           dir: dir,
           out: out,
           options: <String, String>{
-            'continue': 'true',
+            'continue': continueDownload ? 'true' : 'false',
             if (isMagnet) ...btTrackerOptions(_trackers),
           },
         ),
@@ -173,7 +175,7 @@ class DownloadManager extends ChangeNotifier {
     final rpc = _requireRpc();
     final file = File(path);
     if (!await file.exists()) {
-      throw DownloadException('文件不存在：$path');
+      throw DownloadException(appL10n.fileNotFound(path));
     }
     final encoded = base64Encode(await file.readAsBytes());
     final lower = path.toLowerCase();
@@ -185,7 +187,7 @@ class DownloadManager extends ChangeNotifier {
           )
         : lower.endsWith('.metalink') || lower.endsWith('.meta4')
         ? await rpc.addMetalink(encoded, dir: dir)
-        : throw DownloadException('仅支持 .torrent 与 .metalink 文件');
+        : throw DownloadException(appL10n.unsupportedTorrentFile);
     await refresh();
     return <String>[gid];
   }
@@ -208,6 +210,31 @@ class DownloadManager extends ChangeNotifier {
   Future<void> resumeAll() async {
     await _requireRpc().unpauseAll();
     await refresh();
+  }
+
+  /// Deletes the existing files and adds the task again from its source URI.
+  Future<List<String>> redownload(DownloadTask task) async {
+    final uri = task.redownloadUri;
+    if (uri == null) {
+      throw DownloadException(appL10n.redownloadUnavailable);
+    }
+    final dir = task.dir.trim();
+    String? out;
+    if (task.infoHash == null &&
+        task.torrentName == null &&
+        task.files.length == 1) {
+      final path = task.files.first.path;
+      if (path.isNotEmpty) {
+        out = p.basename(path);
+      }
+    }
+    await remove(task, deleteFiles: true);
+    return addUris(
+      urls: <String>[uri],
+      dir: dir.isEmpty ? null : dir,
+      out: out,
+      continueDownload: false,
+    );
   }
 
   /// Removes a task and, when [deleteFiles] is true, its downloaded files.
@@ -282,7 +309,7 @@ class DownloadManager extends ChangeNotifier {
   Aria2Rpc _requireRpc() {
     final rpc = _rpc;
     if (rpc == null) {
-      throw DownloadException('aria2 尚未就绪，请稍后再试。');
+      throw DownloadException(appL10n.engineNotReadyTryAgain);
     }
     return rpc;
   }

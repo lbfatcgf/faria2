@@ -2,16 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/formatting.dart';
 import '../../core/models/download_task.dart';
-
-/// Actions offered by the task context menu.
-enum TaskAction {
-  togglePause,
-  openFolder,
-  openFile,
-  copyLink,
-  remove,
-  removeWithFiles,
-}
+import '../../l10n/app_localizations.dart';
+import '../viewmodels/task_action.dart';
 
 /// One download row.
 class TaskTile extends StatelessWidget {
@@ -22,6 +14,7 @@ class TaskTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final accent = _accentColor(scheme);
@@ -64,7 +57,7 @@ class TaskTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        _subtitle(),
+                        _subtitle(l10n),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall?.copyWith(
@@ -77,10 +70,10 @@ class TaskTile extends StatelessWidget {
                   ),
                 ),
                 PopupMenuButton<TaskAction>(
-                  tooltip: '更多操作',
+                  tooltip: l10n.moreActions,
                   icon: const Icon(Icons.more_vert, size: 20),
                   onSelected: onAction,
-                  itemBuilder: (context) => _menuItems(context),
+                  itemBuilder: (context) => _menuItems(context, l10n),
                 ),
               ],
             ),
@@ -109,7 +102,7 @@ class TaskTile extends StatelessWidget {
                   const Spacer(),
                   Flexible(
                     child: Text(
-                      _metrics(),
+                      _metrics(l10n),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.end,
@@ -150,37 +143,41 @@ class TaskTile extends StatelessWidget {
     };
   }
 
-  String _subtitle() {
+  String _subtitle(AppLocalizations l10n) {
     if (task.isMetadataOnly) {
-      return '正在解析磁力链接，获取文件列表…';
+      return l10n.parsingMagnet;
     }
     if (task.state == TaskState.error) {
       final message = task.errorMessage?.trim();
       return message == null || message.isEmpty
-          ? '下载失败（错误码 ${task.errorCode ?? '未知'}）'
+          ? l10n.downloadFailedWithCode(task.errorCode ?? l10n.unknown)
           : message;
     }
     return task.dir;
   }
 
-  String _metrics() {
+  String _metrics(AppLocalizations l10n) {
     if (task.state == TaskState.error) {
       return formatPercent(task.progress);
     }
     if (task.state == TaskState.complete) {
-      return '已完成 · ${formatBytes(task.totalLength)}';
+      return l10n.completedWithSize(formatBytes(task.totalLength));
     }
     final parts = <String>[
       '${formatBytes(task.completedLength)} / ${formatBytes(task.totalLength)}',
       if (task.isActive) formatSpeed(task.downloadSpeed),
       if (task.etaSeconds != null && task.isActive)
-        '剩余 ${formatEta(task.etaSeconds!)}',
-      if (task.isActive && task.connections > 0) '${task.connections} 连接',
+        l10n.remainingTime(formatEta(task.etaSeconds!)),
+      if (task.isActive && task.connections > 0)
+        l10n.connections(task.connections),
     ];
     return parts.join(' · ');
   }
 
-  List<PopupMenuEntry<TaskAction>> _menuItems(BuildContext context) {
+  List<PopupMenuEntry<TaskAction>> _menuItems(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
     final scheme = Theme.of(context).colorScheme;
     final hasFile = task.files.isNotEmpty && !task.isMultiFile;
     return <PopupMenuEntry<TaskAction>>[
@@ -189,32 +186,41 @@ class TaskTile extends StatelessWidget {
           value: TaskAction.togglePause,
           child: _menuTile(
             task.canResume ? Icons.play_arrow : Icons.pause,
-            task.canResume ? '继续' : '暂停',
+            task.canResume ? l10n.resume : l10n.pause,
           ),
         ),
       PopupMenuItem<TaskAction>(
         value: TaskAction.openFolder,
-        child: _menuTile(Icons.folder_open, '打开所在文件夹'),
+        child: _menuTile(Icons.folder_open, l10n.openContainingFolder),
       ),
       if (hasFile)
         PopupMenuItem<TaskAction>(
           value: TaskAction.openFile,
           enabled: task.isComplete,
-          child: _menuTile(Icons.open_in_new, '打开文件'),
+          child: _menuTile(Icons.open_in_new, l10n.openFile),
         ),
       if (task.firstUri != null)
         PopupMenuItem<TaskAction>(
           value: TaskAction.copyLink,
-          child: _menuTile(Icons.copy, '复制下载链接'),
+          child: _menuTile(Icons.copy, l10n.copyDownloadLink),
+        ),
+      if (task.canRedownload)
+        PopupMenuItem<TaskAction>(
+          value: TaskAction.redownload,
+          child: _menuTile(Icons.restart_alt, l10n.redownload),
         ),
       const PopupMenuDivider(),
       PopupMenuItem<TaskAction>(
         value: TaskAction.remove,
-        child: _menuTile(Icons.delete_outline, '移除任务'),
+        child: _menuTile(Icons.delete_outline, l10n.removeTask),
       ),
       PopupMenuItem<TaskAction>(
         value: TaskAction.removeWithFiles,
-        child: _menuTile(Icons.delete_forever, '移除并删除文件', color: scheme.error),
+        child: _menuTile(
+          Icons.delete_forever,
+          l10n.removeTaskWithFiles,
+          color: scheme.error,
+        ),
       ),
     ];
   }
