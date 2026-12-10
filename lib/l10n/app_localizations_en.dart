@@ -1147,4 +1147,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get installUpdate => 'Install and restart';
+
+  @override
+  String get shortcutsSection => 'Desktop integration';
+
+  @override
+  String get shortcutsDescription =>
+      'Create shortcuts to launch faria2 from your desktop and application menu.';
+
+  @override
+  String get shortcutsHintLinux =>
+      'On Linux, faria2 creates an application-menu entry and, when available, a desktop .desktop file.';
+
+  @override
+  String get shortcutsHintWindows =>
+      'On Windows, faria2 creates both a desktop shortcut and a Start Menu shortcut.';
+
+  @override
+  String get createShortcuts => 'Create shortcuts';
+
+  @override
+  String get shortcutsCreated => 'Shortcuts created';
+
+  @override
+  String shortcutsFailed(String error) {
+    return 'Failed to create shortcuts: $error';
+  }
+
+  @override
+  String get shortcutsUnsupported =>
+      'Shortcuts are not supported on this system.';
 }

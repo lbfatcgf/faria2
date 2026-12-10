@@ -31,6 +31,7 @@ RPC 密钥是可选项：可在设置中修改、重新生成或留空关闭认�
 - 跟随系统的浅色/深色主题
 - 字体：默认字体、系统字体、第三方 `.ttf`/`.otf` 字体文件；字体选择会保存并在启动时恢复
 - 手动检查 GitHub Release 更新，确认后下载、校验、安装并重启；不会自动检查或自动更新
+- 桌面集成：Linux 创建 `.desktop` 应用菜单/桌面文件，Windows 创建桌面与开始菜单快捷方式
 - 无系统默认标题栏：自绘标题栏（拖拽移动、双击最大化、最小化/最大化/关闭按钮），
   窗口四边与四角可拖拽缩放
 - 系统托盘与后台运行：启动和关闭窗口时都可最小化到托盘，下载继续；托盘菜单可显示窗口、
@@ -84,6 +85,19 @@ python3 design/generate_icons.py
 - 第三方字体支持 `.ttf` / `.otf`，选择后会复制到 faria2 缓存目录的 `fonts/` 下，
   并用稳定别名通过 `FontLoader` 注册；设置中保存原始文件路径。
 - 如果字体文件被移动或删除，启动时会自动回退到默认字体，可在设置中重新选择。
+
+## 桌面集成
+
+- **设置 → 常规 → 桌面集成 → 创建快捷方式** 可生成启动快捷方式，不会自动创建。
+- Linux：
+  - 创建 `~/.local/share/applications/faria2.desktop`
+  - 如果检测到桌面目录，同时创建 `~/Desktop/faria2.desktop`
+  - 图标保存到 faria2 配置目录的 `icons/` 下，并设置可执行权限
+- Windows：
+  - 创建桌面 `faria2.lnk`
+  - 创建开始菜单 `faria2.lnk`
+  - 使用应用自带的 `.ico` 图标
+- 重复创建会覆盖已有的同名快捷方式。
 
 ## 手动更新
 
@@ -215,17 +229,17 @@ Windows（PowerShell）：
 
 生成（版本号来自 `pubspec.yaml`，构建号 `+N` 会被去掉）：
 
-- `dist/faria2-1.0.6-linux-x64.tar.gz`（arm64 上为 `dist/faria2-1.0.6-linux-arm64.tar.gz`）
-- `dist/faria2-1.0.6-windows-x64.zip`
+- `dist/faria2-1.0.7-linux-x64.tar.gz`（arm64 上为 `dist/faria2-1.0.7-linux-arm64.tar.gz`）
+- `dist/faria2-1.0.7-windows-x64.zip`
 
 压缩包内顶层目录为 `faria2/`，解压后运行 `faria2/faria2` 或
 `faria2\faria2.exe`。详细依赖与用法见 [scripts/README.md](scripts/README.md)。
 
 ### GitHub Actions 自动发布
 
-只有推送 `v*` 标签（例如 `v1.0.6`）才会自动构建：在 Ubuntu 与 Windows 上
-分别生成带版本号的压缩包（如 `faria2-1.0.6-linux-x64.tar.gz`、
-`faria2-1.0.6-windows-x64.zip`），并创建对应的 GitHub Release。
+只有推送 `v*` 标签（例如 `v1.0.7`）才会自动构建：在 Ubuntu 与 Windows 上
+分别生成带版本号的压缩包（如 `faria2-1.0.7-linux-x64.tar.gz`、
+`faria2-1.0.7-windows-x64.zip`），并创建对应的 GitHub Release。
 `main` / `master` 的普通提交不会触发工作流。也可以在
 **Actions → Build release → Run workflow** 手动触发，构建完成后从该次运行的
 Artifacts 下载压缩包（不会创建 Release）。
@@ -269,6 +283,7 @@ lib/
     platform_launcher.dart     打开文件/文件夹
     formatting.dart            大小/速度/时间格式化
     font_service.dart          系统字体与第三方字体文件加载
+    shortcut_service.dart      桌面/开始菜单快捷方式生成
     update_service.dart        GitHub Release 检查、下载、校验与安装
     localization.dart          非 Widget 层当前语言访问
     app_version.dart           当前应用版本常量

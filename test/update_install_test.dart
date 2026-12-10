@@ -35,11 +35,11 @@ void main() {
       final cache = Directory(p.join(root.path, 'cache'));
 
       final release = AppRelease(
-        version: '1.0.6',
-        tagName: 'v1.0.6',
+        version: '1.0.7',
+        tagName: 'v1.0.7',
         htmlUrl: 'https://example.test/release',
         asset: UpdateAsset(
-          name: 'faria2-1.0.6-linux-x64.zip',
+          name: 'faria2-1.0.7-linux-x64.zip',
           url: Uri.parse('http://127.0.0.1:${server.port}/update.zip'),
           size: zipBytes.length,
           digest: 'sha256:${sha256.convert(zipBytes)}',

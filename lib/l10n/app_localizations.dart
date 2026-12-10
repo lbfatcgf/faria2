@@ -1941,6 +1941,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Install and restart'**
   String get installUpdate;
+
+  /// No description provided for @shortcutsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop integration'**
+  String get shortcutsSection;
+
+  /// No description provided for @shortcutsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create shortcuts to launch faria2 from your desktop and application menu.'**
+  String get shortcutsDescription;
+
+  /// No description provided for @shortcutsHintLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'On Linux, faria2 creates an application-menu entry and, when available, a desktop .desktop file.'**
+  String get shortcutsHintLinux;
+
+  /// No description provided for @shortcutsHintWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'On Windows, faria2 creates both a desktop shortcut and a Start Menu shortcut.'**
+  String get shortcutsHintWindows;
+
+  /// No description provided for @createShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Create shortcuts'**
+  String get createShortcuts;
+
+  /// No description provided for @shortcutsCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts created'**
+  String get shortcutsCreated;
+
+  /// No description provided for @shortcutsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create shortcuts: {error}'**
+  String shortcutsFailed(String error);
+
+  /// No description provided for @shortcutsUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts are not supported on this system.'**
+  String get shortcutsUnsupported;
 }
 
 class _AppLocalizationsDelegate

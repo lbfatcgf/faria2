@@ -265,6 +265,14 @@ void main() {
     expect(find.text('关闭窗口时最小化到系统托盘'), findsOneWidget);
 
     await tester.scrollUntilVisible(
+      find.text('桌面集成'),
+      300,
+      scrollable: generalScroll,
+    );
+    expect(find.text('桌面集成'), findsOneWidget);
+    expect(find.text('创建快捷方式'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
       find.text('软件更新'),
       300,
       scrollable: generalScroll,
@@ -280,7 +288,7 @@ void main() {
       scrollable: generalScroll,
     );
     expect(find.text('关于'), findsOneWidget);
-    expect(find.text('faria2 1.0.6'), findsOneWidget);
+    expect(find.text('faria2 1.0.7'), findsOneWidget);
     expect(find.textContaining('faria2 以 MIT 许可证发布'), findsOneWidget);
     expect(find.text('开源许可'), findsOneWidget);
 

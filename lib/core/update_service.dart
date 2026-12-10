@@ -157,7 +157,7 @@ class UpdateService {
     );
   }
 
-  /// Compares dotted versions such as `v1.0.7` and `1.0.6`.
+  /// Compares dotted versions such as `v1.0.8` and `1.0.7`.
   static bool isNewerVersion(String latest, String current) {
     final left = _versionParts(latest);
     final right = _versionParts(current);

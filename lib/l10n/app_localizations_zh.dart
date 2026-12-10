@@ -1115,4 +1115,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get installUpdate => '安装并重启';
+
+  @override
+  String get shortcutsSection => '桌面集成';
+
+  @override
+  String get shortcutsDescription => '创建快捷方式，方便从桌面和应用菜单启动 faria2。';
+
+  @override
+  String get shortcutsHintLinux =>
+      'Linux 下会创建应用菜单项；如果检测到桌面目录，也会创建桌面 .desktop 文件。';
+
+  @override
+  String get shortcutsHintWindows => 'Windows 下会同时创建桌面快捷方式和开始菜单快捷方式。';
+
+  @override
+  String get createShortcuts => '创建快捷方式';
+
+  @override
+  String get shortcutsCreated => '快捷方式已创建';
+
+  @override
+  String shortcutsFailed(String error) {
+    return '创建快捷方式失败：$error';
+  }
+
+  @override
+  String get shortcutsUnsupported => '当前系统不支持创建快捷方式。';
 }

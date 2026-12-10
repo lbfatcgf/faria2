@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -327,6 +328,38 @@ class _SettingsView extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
+          ),
+        ]),
+        const SizedBox(height: 16),
+        _section(context, l10n.shortcutsSection, <Widget>[
+          Text(
+            l10n.shortcutsDescription,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            Platform.isWindows
+                ? l10n.shortcutsHintWindows
+                : l10n.shortcutsHintLinux,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: viewModel.creatingShortcuts
+                ? null
+                : () => unawaited(viewModel.createShortcuts()),
+            icon: viewModel.creatingShortcuts
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.add_to_home_screen),
+            label: Text(l10n.createShortcuts),
           ),
         ]),
         const SizedBox(height: 16),

@@ -858,5 +858,20 @@
       }
     }
   },
-  "installUpdate": "Install and restart"
+  "installUpdate": "Install and restart",
+  "shortcutsSection": "Desktop integration",
+  "shortcutsDescription": "Create shortcuts to launch faria2 from your desktop and application menu.",
+  "shortcutsHintLinux": "On Linux, faria2 creates an application-menu entry and, when available, a desktop .desktop file.",
+  "shortcutsHintWindows": "On Windows, faria2 creates both a desktop shortcut and a Start Menu shortcut.",
+  "createShortcuts": "Create shortcuts",
+  "shortcutsCreated": "Shortcuts created",
+  "shortcutsFailed": "Failed to create shortcuts: {error}",
+  "@shortcutsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsUnsupported": "Shortcuts are not supported on this system."
 }

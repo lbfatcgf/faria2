@@ -11,6 +11,7 @@ import '../../core/engine_controller.dart';
 import '../../core/font_service.dart';
 import '../../core/localization.dart';
 import '../../core/network_proxy.dart';
+import '../../core/shortcut_service.dart';
 import '../../core/tracker_service.dart';
 import '../../core/update_service.dart';
 import 'view_model.dart';
@@ -107,6 +108,7 @@ class SettingsViewModel extends ViewModel {
   List<String> _systemFonts = const <String>[];
   String? _previewFontFamily;
   bool _fontListLoading = false;
+  bool _creatingShortcuts = false;
   UpdateCheckState _updateState = UpdateCheckState.idle;
   AppRelease? _availableUpdate;
   String? _updateError;
@@ -134,6 +136,7 @@ class SettingsViewModel extends ViewModel {
   AppRelease? get availableUpdate => _availableUpdate;
   String? get updateError => _updateError;
   double get updateProgress => _updateProgress;
+  bool get creatingShortcuts => _creatingShortcuts;
   bool get updateBusy =>
       _updateState == UpdateCheckState.checking ||
       _updateState == UpdateCheckState.downloading ||
@@ -497,6 +500,25 @@ class SettingsViewModel extends ViewModel {
     }
     _fontListLoading = false;
     notifyChanged();
+  }
+
+  Future<void> createShortcuts() async {
+    if (_creatingShortcuts) {
+      return;
+    }
+    _creatingShortcuts = true;
+    notifyChanged();
+    try {
+      await ShortcutService(supportDir: _paths.supportDir).createShortcuts();
+      showMessage(appL10n.shortcutsCreated);
+    } on Object catch (error) {
+      showMessage(appL10n.shortcutsFailed('$error'));
+    } finally {
+      if (!isDisposed) {
+        _creatingShortcuts = false;
+        notifyChanged();
+      }
+    }
   }
 
   NetworkProxy _updateProxy() {

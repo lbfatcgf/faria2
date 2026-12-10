@@ -855,5 +855,20 @@
       }
     }
   },
-  "installUpdate": "安装并重启"
+  "installUpdate": "安装并重启",
+  "shortcutsSection": "桌面集成",
+  "shortcutsDescription": "创建快捷方式，方便从桌面和应用菜单启动 faria2。",
+  "shortcutsHintLinux": "Linux 下会创建应用菜单项；如果检测到桌面目录，也会创建桌面 .desktop 文件。",
+  "shortcutsHintWindows": "Windows 下会同时创建桌面快捷方式和开始菜单快捷方式。",
+  "createShortcuts": "创建快捷方式",
+  "shortcutsCreated": "快捷方式已创建",
+  "shortcutsFailed": "创建快捷方式失败：{error}",
+  "@shortcutsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsUnsupported": "当前系统不支持创建快捷方式。"
 }
