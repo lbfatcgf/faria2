@@ -279,6 +279,8 @@ void main() {
       300,
       scrollable: generalScroll,
     );
+    expect(find.text('关于'), findsOneWidget);
+    expect(find.text('faria2 1.0.6'), findsOneWidget);
     expect(find.textContaining('faria2 以 MIT 许可证发布'), findsOneWidget);
     expect(find.text('开源许可'), findsOneWidget);
 

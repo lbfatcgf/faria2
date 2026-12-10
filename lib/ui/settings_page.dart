@@ -336,7 +336,7 @@ class _SettingsView extends StatelessWidget {
         const SizedBox(height: 16),
         _section(context, l10n.aboutSection, <Widget>[
           Text(
-            'faria2 \$appVersion',
+            'faria2 $appVersion',
             style: Theme.of(context).textTheme.titleSmall,
           ),
           const SizedBox(height: 6),
@@ -366,7 +366,7 @@ class _SettingsView extends StatelessWidget {
             onPressed: () => showLicensePage(
               context: context,
               applicationName: 'faria2',
-              applicationVersion: '1.0.1',
+              applicationVersion: appVersion,
               applicationLegalese: 'MIT License',
             ),
             icon: const Icon(Icons.article_outlined, size: 18),
